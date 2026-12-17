@@ -11,7 +11,7 @@ import pytest
 pytest.importorskip("PySide6.QtWebEngineWidgets")
 from PySide6.QtCore import QEventLoop, QPoint, Qt, QTimer  # noqa: E402
 from PySide6.QtTest import QTest  # noqa: E402
-from PySide6.QtWidgets import QApplication  # noqa: E402
+from PySide6.QtWidgets import QApplication, QMessageBox  # noqa: E402
 
 from kriteria.core import Analisis, cargar_proyecto  # noqa: E402
 from kriteria.ui.ventana import VentanaPrincipal  # noqa: E402
@@ -196,6 +196,17 @@ def test_textos_sin_cortes_ni_solapes(ventana):
         if proyecto:
             assert v.pagina.errores == []
             cerrar(v)
+
+
+def test_autoria_y_enlace(ventana, monkeypatch):
+    enlace = 'href="https://github.com/JCRicoCordoba/Kriteria"'
+    textos = []
+    monkeypatch.setattr(QMessageBox, "about", lambda _padre, _titulo, texto: textos.append(texto))
+    ventana.acciones["acerca"].trigger()
+    for texto in (ventana.autoria.text(), *textos):
+        assert "© 2026 José Carlos Rico Córdoba" in texto and enlace in texto
+    assert len(textos) == 1
+    assert ventana.autoria.isVisible() and ventana.autoria.openExternalLinks()
 
 
 def test_sin_errores_de_javascript(ventana):

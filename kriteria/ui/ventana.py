@@ -7,13 +7,13 @@ from collections.abc import Callable
 from pathlib import Path
 
 from PySide6.QtCore import QSettings, QStandardPaths, Qt, QTimer, QUrl
-from PySide6.QtGui import QAction, QGuiApplication, QKeySequence
+from PySide6.QtGui import QAction, QGuiApplication, QKeySequence, QPalette
 from PySide6.QtWebChannel import QWebChannel
 from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineSettings
 from PySide6.QtWebEngineWidgets import QWebEngineView
-from PySide6.QtWidgets import QFileDialog, QMainWindow, QMenu, QMessageBox, QToolBar, QToolButton
+from PySide6.QtWidgets import QFileDialog, QLabel, QMainWindow, QMenu, QMessageBox, QToolBar, QToolButton
 
-from kriteria import __version__
+from kriteria import AUTORIA, REPOSITORIO, __version__
 from kriteria.core import Analisis, ErrorModelo, Modelo, cargar_proyecto
 from kriteria.core.tablas import exportar_excel
 from kriteria.i18n import IDIOMAS, Traductor
@@ -30,6 +30,7 @@ TEMAS = [("sistema", "Como el sistema", Qt.ColorScheme.Unknown), ("claro", "Clar
 SECCIONES = [("modelo", "Modelo"), ("resultados", "Resultados"), ("sensibilidad", "Sensibilidad")]
 RECIENTES = 8
 EXTENSION = ".json"
+ENLACE = f'<a href="{REPOSITORIO}">{REPOSITORIO.removeprefix("https://")}</a>'
 
 
 class Pagina(QWebEnginePage):
@@ -77,6 +78,14 @@ class VentanaPrincipal(QMainWindow):
         self.pagina.settings().setAttribute(
             QWebEngineSettings.WebAttribute.LocalContentCanAccessRemoteUrls, False)
         self.setCentralWidget(self.vista)
+
+        self.autoria = QLabel()
+        self.autoria.setOpenExternalLinks(True)
+        self.autoria.setForegroundRole(QPalette.ColorRole.PlaceholderText)
+        letra = self.autoria.font()
+        letra.setPointSizeF(letra.pointSizeF() * 0.85)
+        self.autoria.setFont(letra)
+        self.statusBar().addPermanentWidget(self.autoria)
 
         carpeta = None
         if ajustes is not None:
@@ -263,6 +272,9 @@ class VentanaPrincipal(QMainWindow):
         oscuro = QGuiApplication.styleHints().colorScheme() == Qt.ColorScheme.Dark
         self.pagina.setBackgroundColor(Qt.GlobalColor.black if oscuro else Qt.GlobalColor.white)
         self._js("fijarTema", "dark" if oscuro else "light")
+        # Color propio: Qt no actualiza el de los enlaces al cambiar de tema.
+        enlace = ENLACE.replace("<a ", f'<a style="color:{"#b0b0b0" if oscuro else "#5f5f5f"}" ')
+        self.autoria.setText(f"Kriteria · {AUTORIA} · {enlace}")
 
     def fijar_idioma(self, idioma: str) -> None:
         self.t.fijar(idioma)
@@ -547,6 +559,6 @@ class VentanaPrincipal(QMainWindow):
 
     def _acerca_de(self) -> None:
         QMessageBox.about(self, "Kriteria", "<h3>Kriteria " + __version__ + "</h3><p>"
-                          + self.t("Decisión multicriterio con el método AHP.") + "</p><p>"
+                          + self.t("Decisión multicriterio con el método AHP.") + f"</p><p>{AUTORIA}<br>{ENLACE}</p><p>"
                           + self.t("Incluye d3 (ISC), Qt y PySide6 (LGPLv3), numpy (BSD) y openpyxl (MIT).")
                           + "</p>")

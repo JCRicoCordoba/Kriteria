@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -17,6 +18,13 @@ def main() -> int:
     opciones.add_argument("--comprobar", type=Path, metavar="CARPETA",
                           help="prueba el programa, guarda el resultado en CARPETA y sale")
     args = opciones.parse_args()
+
+    if getattr(sys, "frozen", False) and sys.platform == "linux":
+        # El navegador que abre los enlaces no debe cargar las bibliotecas del programa.
+        original = os.environ.pop("LD_LIBRARY_PATH_ORIG", None)
+        os.environ.pop("LD_LIBRARY_PATH", None)
+        if original:
+            os.environ["LD_LIBRARY_PATH"] = original
 
     from PySide6.QtCore import QSettings, QTimer
     from PySide6.QtGui import QIcon
