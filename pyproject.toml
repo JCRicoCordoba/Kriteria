@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kriteria"
+version = "0.1.0"
+description = "Kriteria: decisión multicriterio (AHP) de escritorio para Windows y Linux"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.0", "openpyxl>=3.1", "PySide6>=6.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pypdf>=5"]
+exe = ["pyinstaller>=6.16"]
+
+[project.gui-scripts]
+kriteria = "kriteria.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["kriteria*"]
+
+[tool.setuptools.package-data]
+kriteria = ["ejemplos/*.json", "i18n/*.json", "ui/icono.png", "ui/web/*", "ui/web/charts/*", "ui/web/editor/*", "ui/web/vendor/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

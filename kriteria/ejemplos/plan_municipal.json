@@ -1,0 +1,27 @@
+{
+  "nombre": "Plan municipal de inversiones",
+  "objetivo": "Elegir el proyecto tractor del plan municipal",
+  "nota": "Datos ficticios. Los juicios son el triángulo superior de cada matriz de Saaty.",
+  "criterios": [
+    {"id": "social", "codigo": "SOC", "nombre": "Impacto social"},
+    {"id": "tecnica", "codigo": "TEC", "nombre": "Viabilidad técnica"},
+    {"id": "ambiental", "codigo": "AMB", "nombre": "Sostenibilidad ambiental"},
+    {"id": "economica", "codigo": "ECO", "nombre": "Rentabilidad económica"}
+  ],
+  "alternativas": [
+    {"id": "parque", "codigo": "Parque", "nombre": "Parque fluvial"},
+    {"id": "mercado", "codigo": "Mercado", "nombre": "Mercado central"},
+    {"id": "biblioteca", "nombre": "Biblioteca"},
+    {"id": "ciclista", "codigo": "Ciclista", "nombre": "Red ciclista"},
+    {"id": "viviendas", "codigo": "Viviendas", "nombre": "Rehabilitar viviendas"}
+  ],
+  "juicios": {
+    "criterios": [[2, 2, 3], [1, 2], [2]],
+    "alternativas": {
+      "social": [[2, "1/2", 2, "1/4"], ["1/3", 1, "1/6"], [3, "1/2"], ["1/6"]],
+      "tecnica": [["1/2", "1/4", "1/3", 2], ["1/2", "1/2", 3], [2, 6], [5]],
+      "ambiental": [[7, 5, 1, 3], ["1/2", "1/7", "1/3"], ["1/5", "1/2"], [3]],
+      "economica": [["1/7", 1, "1/2", "1/4"], [6, 5, 3], ["1/2", "1/4"], ["1/3"]]
+    }
+  }
+}

@@ -1,0 +1,127 @@
+/* Los mismos tokens en ambos temas; las figuras solo usan estos nombres. */
+:root {
+  --fuente: "Segoe UI", system-ui, "Noto Sans", "DejaVu Sans", sans-serif;
+  --plano: #f9f9f9;
+  --superficie: #ffffff;
+  --tinta: #191919;
+  --tinta-2: #666666;
+  --rejilla: #e7e7e7;
+  --eje: #c2c2c2;
+  --barra: #46566e;
+  --sobre-barra: #ffffff;
+  --mal: #b3261e;
+  --bien: #1b7a3d;
+  --aviso: #8a5a00;
+  --acento: #2f5da8;
+  --suave: #eef1f6;
+  /* Alternativas: paleta validada para daltonismo, en orden fijo. */
+  --alt-0: #257de0;
+  --alt-1: #f47230;
+  --alt-2: #00b894;
+  --alt-3: #f2a600;
+  --alt-4: #ee7fac;
+  --alt-5: #008a17;
+  --alt-6: #6a4ce2;
+  --alt-7: #ec4647;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --plano: #0b0b0b;
+  --superficie: #191919;
+  --tinta: #efefef;
+  --tinta-2: #9c9c9c;
+  --rejilla: #303030;
+  --eje: #474747;
+  --barra: #5f7391;
+  --sobre-barra: #ffffff;
+  --mal: #f2867e;
+  --bien: #6fcf8f;
+  --aviso: #e0b050;
+  --acento: #8db4f0;
+  --suave: #262a31;
+  --alt-0: #338ced;
+  --alt-1: #e76624;
+  --alt-2: #00a888;
+  --alt-3: #d28e05;
+  --alt-4: #e24d8b;
+  --alt-5: #0aac23;
+  --alt-6: #9887ef;
+  --alt-7: #eb6263;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--plano);
+  color: var(--tinta);
+  font: 12px/1.4 var(--fuente);
+  font-variant-numeric: tabular-nums;
+}
+[hidden] { display: none !important; }
+
+#controles, .criterios, #lienzo, .vistas { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+.controles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-top: 12px; }
+.controles label { display: inline-flex; align-items: center; gap: 6px; color: var(--tinta-2); }
+.controles select, .controles button { font: inherit; color: var(--tinta); padding: 2px 6px; }
+.controles input[type="range"] { width: 150px; }
+.controles output { min-width: 4.2em; color: var(--tinta); text-align: right; }
+
+.criterios { display: flex; flex-wrap: wrap; gap: 2px 18px; list-style: none; margin-top: 8px; margin-bottom: 8px; color: var(--tinta-2); }
+.criterios li { display: inline-flex; align-items: center; gap: 6px; }
+.criterios li.activo { color: var(--tinta); font-weight: 600; }
+.muestra { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+
+.figura { display: none; background: var(--superficie); border-radius: 6px; padding: 12px; margin-bottom: 10px; }
+.figura.visible { display: block; }
+.figura svg { display: block; width: 100%; height: auto; }
+
+/* Figuras */
+svg text { font-family: var(--fuente); font-size: 11px; fill: var(--tinta); font-variant-numeric: tabular-nums; }
+svg .fondo { fill: var(--superficie); }
+svg .titulo { font-size: 12px; font-weight: 600; }
+svg .secundario, svg .eje text { fill: var(--tinta-2); }
+svg .eje text { font-size: 10px; }
+svg .eje line { stroke: var(--rejilla); }
+svg .base { stroke: var(--eje); }
+svg .barra { fill: var(--barra); }
+svg .valor { font-weight: 600; }
+svg .valor.dentro { fill: var(--sobre-barra); }
+svg .linea { fill: none; stroke-width: 2px; stroke-linejoin: round; stroke-linecap: round; }
+svg .punto { stroke: var(--superficie); stroke-width: 2px; }
+svg .guia { fill: none; stroke: var(--eje); }
+svg .cruce { fill: var(--superficie); stroke: var(--tinta-2); stroke-width: 1.5px; }
+svg .cruce.lider { fill: var(--tinta); stroke: var(--superficie); stroke-width: 2px; }
+svg .halo { stroke: var(--superficie); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+svg .peso-actual { stroke: var(--tinta); stroke-width: 1.5px; }
+svg .asa { fill: var(--tinta); stroke: var(--superficie); stroke-width: 2px; }
+svg .cursor { stroke: var(--eje); }
+svg .recorrido { stroke: var(--eje); stroke-width: 3px; stroke-linecap: round; }
+svg .nota-critica { fill: var(--superficie); stroke: var(--tinta); stroke-width: 1.5px; }
+svg .margen { stroke-width: 6px; stroke-opacity: .35; }
+svg .zona { fill: none; pointer-events: all; }
+svg .arrastrable { cursor: ew-resize; }
+svg .fila:focus-visible { outline: 2px solid var(--tinta); }
+svg .carril { fill: var(--rejilla); }
+svg .referencia { stroke: var(--tinta); stroke-width: 1.5px; }
+svg .tirador { fill: var(--superficie); stroke: var(--tinta); stroke-width: 1.5px; }
+svg .ajustable:focus-visible { outline: 2px solid var(--tinta); }
+svg .leyenda-circulo { fill: none; stroke: var(--tinta-2); }
+
+#tooltip {
+  position: fixed; z-index: 10; pointer-events: none; max-width: 320px;
+  background: var(--superficie); color: var(--tinta);
+  border: 1px solid var(--eje); border-radius: 4px; padding: 6px 9px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / .18); font-size: 11px;
+}
+#tooltip strong { display: block; margin-bottom: 2px; }
+#tooltip table td { padding: 0 0 0 6px; }
+#tooltip table td:last-child { text-align: right; padding-left: 14px; }
+#tooltip .muestra { display: inline-block; }
+
+#tabla { background: var(--superficie); border-radius: 6px; padding: 12px; margin-bottom: 10px; }
+#tabla table { border-collapse: collapse; width: 100%; }
+#tabla caption { text-align: left; font-weight: 600; padding-bottom: 6px; }
+#tabla th { color: var(--tinta-2); font-weight: 400; }
+#tabla th, #tabla td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--rejilla); }
+#tabla th:first-child, #tabla td:first-child { text-align: left; }

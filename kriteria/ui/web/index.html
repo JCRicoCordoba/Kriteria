@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-vista="modelo">
+<head>
+  <meta charset="utf-8">
+  <title>Kriteria</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="editor/editor.css">
+  <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+  <script src="vendor/d3.v7.min.js"></script>
+</head>
+<body>
+  <nav id="secciones" class="secciones"></nav>
+  <div id="editor" class="editor">
+    <aside id="arbol"></aside>
+    <main id="panel"></main>
+  </div>
+  <div id="figuras" class="figuras" hidden>
+    <nav id="vistas" class="vistas"></nav>
+    <div id="controles" class="controles">
+      <label class="de-sensibilidad"><span data-t="Criterio">Criterio</span> <select id="criterio"></select></label>
+      <label class="peso de-sensibilidad"><span data-t="Peso">Peso</span>
+        <input id="peso" type="range" min="0" max="1" step="0.005">
+        <output id="peso-valor" for="peso"></output>
+      </label>
+      <label class="de-matriz"><span data-t="Matriz">Matriz</span> <select id="matriz"></select></label>
+      <label class="de-smaa"><input id="respetar-orden" type="checkbox">
+        <span data-t="Respetar el orden de los criterios">Respetar el orden de los criterios</span></label>
+      <label class="de-montecarlo"><span data-t="Variación de los pesos">Variación de los pesos</span>
+        <select id="variacion-pesos"></select></label>
+      <label class="de-montecarlo"><span data-t="Variación de las valoraciones">Variación de las valoraciones</span>
+        <select id="variacion-notas"></select></label>
+      <button id="restablecer" type="button" data-t="Restablecer pesos">Restablecer pesos</button>
+      <label><span data-t="Síntesis">Síntesis</span>
+        <select id="modo">
+          <option value="distributivo" data-t="Distributiva">Distributiva</option>
+          <option value="ideal" data-t="Ideal">Ideal</option>
+        </select>
+      </label>
+      <label><span data-t="Prioridades">Prioridades</span>
+        <select id="metodo">
+          <option value="autovector" data-t="Autovector">Autovector</option>
+          <option value="media_geometrica" data-t="Media geométrica">Media geométrica</option>
+        </select>
+      </label>
+      <label><input id="ver-tabla" type="checkbox"> <span data-t="Tabla">Tabla</span></label>
+    </div>
+    <ul id="criterios" class="criterios"></ul>
+    <main id="lienzo">
+      <section id="fig-dinamica" class="figura"></section>
+      <section id="fig-sensibilidad" class="figura"></section>
+      <section id="fig-ranking" class="figura"></section>
+      <section id="fig-contribuciones" class="figura"></section>
+      <section id="fig-sintesis" class="figura"></section>
+      <section id="fig-pesos" class="figura"></section>
+      <section id="fig-jerarquia" class="figura"></section>
+      <section id="fig-matriz" class="figura"></section>
+      <section id="fig-consistencia" class="figura"></section>
+      <section id="fig-perfil" class="figura"></section>
+      <section id="fig-comparada" class="figura"></section>
+      <section id="fig-notas" class="figura"></section>
+      <p id="calculando" class="nota" data-t="Calculando…" hidden>Calculando…</p>
+      <section id="fig-smaa" class="figura"></section>
+      <section id="fig-sobol" class="figura"></section>
+      <section id="fig-montecarlo" class="figura"></section>
+      <section id="tabla" hidden></section>
+    </main>
+  </div>
+  <div id="pendientes" class="pendientes-panel" hidden></div>
+  <div id="aviso" role="status" hidden></div>
+  <div id="tooltip" role="status" hidden></div>
+  <script src="charts/comun.js"></script>
+  <script src="editor/dom.js"></script>
+  <script src="charts/barras.js"></script>
+  <script src="charts/ranking.js"></script>
+  <script src="charts/contribuciones.js"></script>
+  <script src="charts/sintesis.js"></script>
+  <script src="charts/pesos.js"></script>
+  <script src="charts/jerarquia.js"></script>
+  <script src="charts/matriz.js"></script>
+  <script src="charts/consistencia.js"></script>
+  <script src="charts/perfil.js"></script>
+  <script src="charts/comparada.js"></script>
+  <script src="charts/notas.js"></script>
+  <script src="charts/sensibilidad.js"></script>
+  <script src="charts/dinamica.js"></script>
+  <script src="charts/puestos.js"></script>
+  <script src="charts/smaa.js"></script>
+  <script src="charts/sobol.js"></script>
+  <script src="charts/montecarlo.js"></script>
+  <script src="editor/comparador.js"></script>
+  <script src="editor/editor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

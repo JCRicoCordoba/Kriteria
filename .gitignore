@@ -1,0 +1,9 @@
+# Documentación de terceros: solo consulta local
+DATA/
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+BORRAME/
