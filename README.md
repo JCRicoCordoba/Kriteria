@@ -23,9 +23,9 @@ py -m venv .venv
 ### Linux
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -e ".[dev]"
-.venv/bin/python -m kriteria
+python3 -m venv .venv-linux
+.venv-linux/bin/python -m pip install -e ".[dev]"
+.venv-linux/bin/python -m kriteria
 ```
 
 En Debian y Ubuntu puede hacer falta `sudo apt install python3-venv libxcb-cursor0 libnss3`.
@@ -40,7 +40,22 @@ entera. Para volver a crearla después de un cambio:
 .\.venv\Scripts\python.exe -m PyInstaller --noconfirm tools\kriteria.spec
 ```
 
-`Kriteria.exe --comprobar CARPETA` recorre todas las vistas, exporta y deja el resultado en `resultado.json`.
+### Programa de Linux
+
+`dist-linux/Kriteria/Kriteria` tampoco necesita Python, y hace falta la carpeta `dist-linux/Kriteria` entera. Se crea en
+Linux, y funciona en distribuciones iguales o más recientes que la del equipo donde se crea:
+
+```bash
+.venv-linux/bin/python -m pip install -e ".[exe]"
+.venv-linux/bin/python -m PyInstaller --noconfirm --distpath dist-linux --workpath build-linux tools/kriteria.spec
+sh tools/acceso_linux.sh
+```
+
+El último comando añade Kriteria al menú de aplicaciones.
+
+### Comprobar el programa
+
+`Kriteria --comprobar CARPETA` (`Kriteria.exe` en Windows) recorre todas las vistas, exporta y deja el resultado en `resultado.json`.
 
 ### Opciones
 
@@ -146,7 +161,8 @@ tests/               pruebas del núcleo y de la interfaz
 tools/capturas.py    regenera docs/capturas
 tools/figuras.py     exporta todas las figuras de un proyecto
 tools/icono.py       dibuja el icono
-tools/kriteria.spec  receta del programa de Windows
+tools/kriteria.spec  receta del programa de Windows y Linux
+tools/acceso_linux.sh  añade el programa al menú de Linux
 ```
 
 Python calcula y envía el estado completo en JSON; las figuras solo dibujan y devuelven eventos.

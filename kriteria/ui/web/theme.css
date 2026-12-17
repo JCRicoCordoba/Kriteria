@@ -1,6 +1,6 @@
 /* Los mismos tokens en ambos temas; las figuras solo usan estos nombres. */
 :root {
-  --fuente: "Segoe UI", system-ui, "Noto Sans", "DejaVu Sans", sans-serif;
+  --fuente: "Segoe UI", "Hindoe UI", "Noto Sans", system-ui, "DejaVu Sans", sans-serif;
   --plano: #f9f9f9;
   --superficie: #ffffff;
   --tinta: #191919;

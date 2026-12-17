@@ -1,9 +1,12 @@
 # Documentación de terceros: solo consulta local
 DATA/
 .venv/
+.venv-linux/
 __pycache__/
 *.egg-info/
 .pytest_cache/
 build/
+build-linux/
 dist/
+dist-linux/
 BORRAME/
