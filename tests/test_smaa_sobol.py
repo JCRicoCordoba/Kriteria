@@ -50,7 +50,7 @@ def test_smaa_respetando_el_orden():
     assert aceptabilidad(EvaluacionModelo(m), "ideal", orden=True).gana == pytest.approx([.5, .5], abs=0.02)
 
 
-def test_smaa_hornachuelos_domina():
+def test_smaa_referencia_domina():
     for modo in ("distributivo", "ideal"):
         r = aceptabilidad(EvaluacionModelo(cargar_proyecto(RUTA)), modo)
         assert r.domina == 2 and r.gana[2] == 1 and r.pesos[0] is None
@@ -89,7 +89,7 @@ def test_sobol_sin_variacion():
     assert r.indices == [] and r.reglas == [] and r.pierde == 0
 
 
-def test_sobol_hornachuelos():
+def test_sobol_referencia():
     r = influencia(EvaluacionModelo(cargar_proyecto(RUTA)), "distributivo", 0.5, 0.5)
     assert r.ganadora == 2 and r.notas > 0.9 > 0.1 > r.pesos
     assert [(i.entrada.alternativa, i.entrada.criterio) for i in r.indices[:2]] == [("alt1", "amb"), ("alt1", "vs")]

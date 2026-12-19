@@ -8,9 +8,10 @@ import pytest
 
 from kriteria.core import (Analisis, ErrorModelo, EvaluacionModelo, Modelo, calcular_prioridades,
                            cargar_proyecto, matriz_desde_triangulo, sintetizar, sugerir_juicios)
-from kriteria.core.modelo import EJEMPLO, RAIZ, juicio_entre, leer_juicio, normalizar
+from kriteria.core.modelo import RAIZ, juicio_entre, leer_juicio, normalizar
 
-RUTA = Path(__file__).resolve().parent.parent / "ejemplos" / "hornachuelos.json"
+RUTA = Path(__file__).resolve().parent / "datos" / "referencia.json"
+PLAN = RUTA.with_name("plan_municipal.json")
 
 
 class Reloj:
@@ -150,7 +151,7 @@ def test_juicios_canonicos():
 
 
 def test_los_juicios_sobreviven_a_reordenar_y_desactivar():
-    m = cargar_proyecto()
+    m = cargar_proyecto(PLAN)
     antes = {a["id"]: a["prioridad"] for a in Analisis(m).a_dict()["alternativas"]}
     m.desplazar_alternativa("parque", 3)
     m.desplazar_criterio("social", 2)
@@ -312,9 +313,13 @@ def test_demasiados_elementos_por_pares():
     assert EvaluacionModelo(m).nodos[RAIZ].error["params"] == {"n": 10}
 
 
-def test_hornachuelos_con_los_textos_de_la_memoria():
+MEMORIA = Path(__file__).resolve().parent.parent / "ejemplos" / "hornachuelos_memoria.json"
+
+
+@pytest.mark.skipif(not MEMORIA.exists(), reason="caso real: solo en el equipo del autor")
+def test_caso_real_con_los_textos_de_la_memoria():
     """Las cifras son las de las tablas y figuras de la memoria, no las de Kriteria."""
-    m = cargar_proyecto(RUTA.with_name("hornachuelos_memoria.json"))
+    m = cargar_proyecto(MEMORIA)
     d = Analisis(m).a_dict()
     assert [round(100 * c["peso"], 2) for c in d["criterios"]] == pytest.approx(
         [26.46, 30.60, 9.92, 14.53, 4.90, 8.94, 4.64], abs=0.011)
@@ -331,7 +336,7 @@ def test_hornachuelos_con_los_textos_de_la_memoria():
 
 def test_la_cartera_de_proyectos_antiguos_se_conserva():
     """Kriteria ya no la usa, pero abrir y guardar no debe borrar datos."""
-    datos = json.loads(EJEMPLO.read_text(encoding="utf-8")) | {"cartera": [{"id": "p1", "coste": 2}]}
+    datos = json.loads(PLAN.read_text(encoding="utf-8")) | {"cartera": [{"id": "p1", "coste": 2}]}
     m = Modelo(datos)
     assert m.datos["cartera"] == [{"id": "p1", "coste": 2}]
     assert normalizar(json.loads(json.dumps(m.datos)))["cartera"] == m.datos["cartera"]

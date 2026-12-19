@@ -17,6 +17,8 @@ from kriteria.core import Analisis, cargar_proyecto  # noqa: E402
 from kriteria.ui.ventana import VentanaPrincipal  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
+RUTA = Path(__file__).resolve().parent / "datos" / "referencia.json"
+PLAN = RUTA.with_name("plan_municipal.json")
 
 
 def esperar(iniciar, ms=15000):
@@ -44,7 +46,7 @@ def pausa(ms):
 
 @pytest.fixture(scope="module")
 def ventana():
-    v = abrir_ventana(Analisis(cargar_proyecto()))
+    v = abrir_ventana(Analisis(cargar_proyecto(PLAN)))
     yield v
     cerrar(v)
 
@@ -183,7 +185,7 @@ def test_textos_sin_cortes_ni_solapes(ventana):
         for (const [a, b] of c.flatMap((a, i) => c.slice(i + 1).map(b => [a, b])))
             if (a.x0 < b.x1 - 1 && b.x0 < a.x1 - 1 && a.y0 < b.y1 && b.y0 < a.y1) malos.push(a.t + ' | ' + b.t);
         return malos; })"""
-    for proyecto in (None, RAIZ / "ejemplos" / "hornachuelos.json"):
+    for proyecto in (None, RUTA):
         v = ventana
         if proyecto:
             v = abrir_ventana(Analisis(cargar_proyecto(proyecto)))

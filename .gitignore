@@ -10,3 +10,8 @@ build-linux/
 dist/
 dist-linux/
 BORRAME/
+
+# Casos reales: solo en el equipo del autor, nunca en el repositorio
+/ejemplos/
+docs/hornachuelos/
+plantillas/

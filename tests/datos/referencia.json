@@ -1,0 +1,38 @@
+{
+  "nombre": "Caso de referencia",
+  "objetivo": "Alternativa más adecuada para la mejora urbana de un municipio",
+  "nota": "Los juicios de criterios son el triángulo superior de la matriz de Saaty. Las alternativas se valoran directamente de 1 a 9 (más es mejor), en el orden de la lista.",
+  "criterios": [
+    {"id": "vs", "codigo": "VS", "nombre": "Viabilidad social"},
+    {"id": "amb", "codigo": "AMB", "nombre": "Viabilidad ambiental y paisajística"},
+    {"id": "oss", "codigo": "OSS", "nombre": "Ocupación sostenible del suelo"},
+    {"id": "urr", "codigo": "URR", "nombre": "Utilización racional de los recursos"},
+    {"id": "res", "codigo": "RES", "nombre": "Resiliencia"},
+    {"id": "eco", "codigo": "ECO", "nombre": "Viabilidad económica"},
+    {"id": "gob", "codigo": "GOB", "nombre": "Gobernanza en la toma de decisiones"}
+  ],
+  "alternativas": [
+    {"id": "alt0", "codigo": "Alt. 0", "nombre": "Alt. 0 · No actuación"},
+    {"id": "alt1", "codigo": "Alt. 1", "nombre": "Alt. 1 · Plan de ordenación"},
+    {"id": "alt2", "codigo": "Alt. 2", "nombre": "Alt. 2 · Plan de reforma interior"}
+  ],
+  "juicios": {
+    "criterios": [
+      [1, 3, 2, 4, 3, 6],
+      [6, 2, 4, 3, 6],
+      [1, 3, 1, 2],
+      [4, 2, 3],
+      ["1/2", 1],
+      [2]
+    ]
+  },
+  "valoraciones": {
+    "vs": [2, 7, 9],
+    "amb": [4, 7, 8],
+    "oss": [3, 7, 9],
+    "urr": [3, 6, 8],
+    "res": [3, 7, 8],
+    "eco": [5, 6, 8],
+    "gob": [4, 7, 7]
+  }
+}

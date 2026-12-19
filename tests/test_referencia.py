@@ -1,4 +1,4 @@
-"""Caso real: las cifras deben coincidir con las publicadas en la memoria."""
+"""Caso de referencia (un caso real, sin nombres): las cifras deben coincidir con las de su memoria."""
 
 import json
 from pathlib import Path
@@ -8,7 +8,8 @@ import pytest
 
 from kriteria.core import Analisis, cargar_proyecto, curva_gradiente, peso_critico
 
-RUTA = Path(__file__).resolve().parent.parent / "ejemplos" / "hornachuelos.json"
+RUTA = Path(__file__).resolve().parent / "datos" / "referencia.json"
+PLAN = RUTA.with_name("plan_municipal.json")
 
 
 @pytest.fixture
@@ -37,7 +38,7 @@ def test_la_ganadora_no_cambia_con_ningun_peso(analisis, modo):
 
 def test_peso_critico_frente_a_fuerza_bruta():
     """En el plan municipal sí hay cambios; se contrastan con la curva muestreada."""
-    an = Analisis(cargar_proyecto())
+    an = Analisis(cargar_proyecto(PLAN))
     for modo in ("distributivo", "ideal"):
         an.fijar_modo(modo)
         for j in range(4):
@@ -71,3 +72,12 @@ def test_proyecto_exige_una_sola_forma_de_valorar(tmp_path):
     ruta.write_text(json.dumps(datos), encoding="utf-8")
     with pytest.raises(ValueError):
         cargar_proyecto(ruta)
+
+
+def test_ejemplo_01_es_el_proyecto_por_defecto():
+    """Kriteria se abre con el caso didáctico de 1492, y Colón gana con margen."""
+    an = Analisis(cargar_proyecto())
+    d = an.a_dict()
+    assert d["modelo"]["nombre"].startswith("Ejemplo 01")
+    assert d["consistencia"]["cr"] * 100 == pytest.approx(1.56, abs=0.01)
+    assert [100 * a["prioridad"] for a in d["alternativas"]] == pytest.approx([28.07, 29.76, 42.17], abs=0.01)

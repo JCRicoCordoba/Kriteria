@@ -9,7 +9,7 @@ Aplicación de escritorio para Windows y Linux · Interfaz en español e inglés
 ![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-compatible-0078D6?logo=windows&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-compatible-FCC624?logo=linux&logoColor=black)
-![Tests](https://img.shields.io/badge/tests-108%20superados-2ea44f)
+![Tests](https://img.shields.io/badge/tests-109%20superados-2ea44f)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/capturas/ventana-modelo-oscuro.png">
@@ -38,6 +38,7 @@ consistencia de los juicios y muestra con figuras **quién gana, por qué y con 
 
 - [Instalación](#instalación)
 - [Uso rápido](#uso-rápido)
+- [Caso de ejemplo: la empresa de 1492](#caso-de-ejemplo-la-empresa-de-1492)
 - [Galería de figuras](#galería-de-figuras)
 - [Análisis de sensibilidad](#análisis-de-sensibilidad)
 - [Qué se puede modelar](#qué-se-puede-modelar)
@@ -104,7 +105,7 @@ El último comando añade Kriteria al menú de aplicaciones.
 
 ## Uso rápido
 
-1. **Abre Kriteria.** Sin indicar nada se abre un proyecto de ejemplo con datos ficticios.
+1. **Abre Kriteria.** Sin indicar nada se abre el [caso de ejemplo de 1492](#caso-de-ejemplo-la-empresa-de-1492).
 2. **Pestaña Modelo**: define el objetivo, los criterios y las alternativas. La lista de pendientes señala lo que falta.
 3. **Compara o valora**: pesos por pares o directos, y alternativas por pares, con una escala de niveles o con valores directos.
 4. **Pestaña Resultados**: ranking, aportes de cada criterio, pesos, consistencia y síntesis.
@@ -126,24 +127,40 @@ al volver a abrirla ofrece recuperar lo que no se había guardado.
 
 ---
 
+## Caso de ejemplo: la empresa de 1492
 
-con siete criterios (viabilidad social, ambiental y económica, ocupación del suelo, recursos, resiliencia y
-gobernanza) y tres alternativas. Kriteria reproduce los resultados de la memoria, y las pruebas lo comprueban:
+Kriteria se abre con un caso didáctico inspirado en la historia, pensado para aprender sin conocer el método.
+En la primavera de 1492, terminada la guerra de Granada, la Corona de Castilla debe decidir en qué invertir sus
+escasos recursos. Un navegante genovés, Cristóbal Colón, propone llegar a las Indias navegando hacia el oeste.
+
+- **Tres alternativas**: no emprender nada nuevo, completar la conquista de las Canarias o financiar el viaje de Colón.
+- **Siete criterios**: riqueza y comercio, seguridad de la empresa, coste para la Hacienda, ventaja frente a
+  Portugal, expansión de la fe, medios disponibles y apoyos en la corte.
+- **Las tres formas de valorar**: una escala de cinco niveles en la mayoría de los criterios, un valor directo
+  en el coste (en millones de maravedís, con mínimo y máximo) y comparaciones por pares en la expansión de la fe.
+- **Una justificación** por alternativa y criterio, como las que llevaría un informe real.
 
 | Alternativa | Prioridad global |
 |---|---:|
-| 🥇 Alt. 2 · Plan de Reforma Interior (PRI) | **45,40 %** |
-| 🥈 Alt. 1 · Plan de Ordenación Urbana (POU) | 36,88 % |
-| 🥉 Alt. 0 · No actuación | 17,71 % |
+| 🥇 Alt. 2 · Financiar el viaje de Colón | **42,17 %** |
+| 🥈 Alt. 1 · Completar la conquista de las Canarias | 29,76 % |
+| 🥉 Alt. 0 · No emprender nada nuevo | 28,07 % |
 
-Razón de consistencia de los criterios: **RC = 2,34 %**, muy por debajo del límite del 10 %.
+Razón de consistencia de los criterios: **RC = 1,56 %**, por debajo del límite del 10 %.
 
+![Ranking del ejemplo](docs/ejemplo_01/a-ranking@2x.png)
 
+¿Y si la Corona hubiera sido más prudente? En la pestaña **Sensibilidad** se ve que Colón deja de ganar si la
+seguridad de la empresa pesa más del 41,5 %, casi el doble que en el proyecto: justo lo que pensaban los expertos
+que rechazaron su plan.
+
+> Los juicios y las notas son una recreación para aprender a usar Kriteria, no una reconstrucción histórica rigurosa.
+
+Para regenerar sus figuras (en `docs/ejemplo_01`, en SVG y PNG 2x):
 
 ```bash
+python tools/figuras.py kriteria/ejemplos/ejemplo_01.json docs/ejemplo_01
 ```
-
-justificaciones de la memoria.
 
 ---
 
@@ -151,6 +168,9 @@ justificaciones de la memoria.
 
 | | |
 |:---:|:---:|
+| ![Aportes](docs/ejemplo_01/b-contribuciones@2x.png) **Aportes** de cada criterio | ![Pesos](docs/ejemplo_01/c-pesos@2x.png) **Pesos** de los criterios |
+| ![Matriz de pares](docs/ejemplo_01/d-matriz-de-pares@2x.png) **Juicios** por pares, con λmáx, IC y RC | ![Perfil](docs/ejemplo_01/f-perfil@2x.png) **Perfil** de cada alternativa |
+| ![Síntesis](docs/ejemplo_01/h-sintesis@2x.png) **Síntesis** distributiva e ideal | ![Consistencia](docs/ejemplo_01/j-consistencia@2x.png) **Consistencia** de todas las matrices |
 
 <details>
 <summary><b>Todas las figuras</b></summary>
@@ -198,6 +218,7 @@ Kriteria no se queda en mover los pesos: responde a cuatro preguntas.
 
 | Monte Carlo | SMAA | Sobol |
 |:---:|:---:|:---:|
+| ![Monte Carlo](docs/ejemplo_01/k-montecarlo@2x.png) | ![SMAA](docs/ejemplo_01/l-smaa@2x.png) | ![Sobol](docs/ejemplo_01/m-sobol@2x.png) |
 
 ---
 
@@ -242,6 +263,7 @@ Kriteria no se queda en mover los pesos: responde a cuatro preguntas.
 python -m pytest
 ```
 
+Hay 109 pruebas del núcleo de cálculo, del editor, de la interfaz, del ejemplo y de un caso real de referencia, sin nombres, cuyas cifras deben coincidir con las de su memoria. Las de interfaz
 abren una ventana real durante unos segundos; en un Linux sin pantalla, ejecútalas con `xvfb-run`.
 
 ---
@@ -253,9 +275,9 @@ kriteria/core/         modelo editable, cálculo (numpy) y tablas, sin dependenc
 kriteria/i18n/         textos en inglés; la clave es el texto en español
 kriteria/ui/           ventana PySide6, puente QWebChannel, importación y exportación
 kriteria/ui/web/       página local: editor, figuras d3 y temas
-kriteria/ejemplos/     proyecto de ejemplo, con datos ficticios
-ejemplos/              casos de trabajo; no se incluyen en el paquete
+kriteria/ejemplos/     ejemplo_01.json, el caso didáctico con el que se abre Kriteria
 tests/                 pruebas del núcleo y de la interfaz
+tests/datos/           proyectos que usan las pruebas
 tools/capturas.py      regenera docs/capturas
 tools/figuras.py       exporta todas las figuras de un proyecto
 tools/icono.py         dibuja el icono

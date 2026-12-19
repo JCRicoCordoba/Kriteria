@@ -1,4 +1,4 @@
-"""Monte Carlo: casos con solución conocida y Hornachuelos."""
+"""Monte Carlo: casos con solución conocida y el caso de referencia."""
 
 import numpy as np
 import pytest
@@ -61,7 +61,7 @@ def test_menos_es_mejor_sin_salirse_del_rango():
     assert np.isfinite(r.media).all() and r.gana[0] > 0.9
 
 
-def test_hornachuelos_es_robusto():
+def test_referencia_es_robusto():
     a = Analisis(cargar_proyecto(RUTA))
     d = a.calcular("montecarlo")
     assert d["alternativas"][2]["gana"] > 0.95 and d["simulaciones"] == 10_000

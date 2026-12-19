@@ -9,7 +9,8 @@ from kriteria.core import Analisis, ErrorModelo, Modelo, cargar_proyecto
 from kriteria.core.tablas import (exportar_excel, hojas_de, leer_tabla, preparar_alternativas,
                                   reconocer_columnas)
 
-RUTA = Path(__file__).resolve().parent.parent / "ejemplos" / "hornachuelos.json"
+RUTA = Path(__file__).resolve().parent / "datos" / "referencia.json"
+PLAN = RUTA.with_name("plan_municipal.json")
 
 
 def t(clave, **params):
@@ -77,7 +78,7 @@ def test_errores_de_importacion(tmp_path):
         leer_tabla(falso)
 
 
-def test_exportar_hornachuelos(tmp_path):
+def test_exportar_referencia(tmp_path):
     m = cargar_proyecto(RUTA)
     m.editar_alternativa("alt2", "descripcion", "=1+1")
     ruta = tmp_path / "r.xlsx"
@@ -95,7 +96,7 @@ def test_exportar_hornachuelos(tmp_path):
 
 
 def test_exportar_el_ejemplo_y_uno_incompleto(tmp_path):
-    exportar_excel(Analisis(cargar_proyecto()), tmp_path / "a.xlsx", t)
+    exportar_excel(Analisis(cargar_proyecto(PLAN)), tmp_path / "a.xlsx", t)
     nombres = load_workbook(tmp_path / "a.xlsx").sheetnames
     assert len([n for n in nombres if n.startswith("Juicios")]) == 5
     assert all(len(n) <= 31 for n in nombres)

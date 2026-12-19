@@ -3,6 +3,8 @@ import json
 import numpy as np
 import pytest
 
+from test_modelo import PLAN
+
 from kriteria.core import (Analisis, calcular_prioridades, cargar_proyecto, cruces,
                            curva_gradiente, matriz_desde_triangulo, repartir_pesos, sintetizar)
 
@@ -74,7 +76,7 @@ def test_reparto_proporcional():
 
 @pytest.mark.parametrize("modo", ["distributivo", "ideal"])
 def test_gradiente_y_cruces(modo):
-    an = Analisis(cargar_proyecto(), modo)
+    an = Analisis(cargar_proyecto(PLAN), modo)
     for j in range(4):
         x, y = curva_gradiente(an.locales, an.pesos_base, j, modo)
         assert y.sum(axis=0) == pytest.approx(np.ones_like(x))
@@ -92,14 +94,14 @@ def test_gradiente_y_cruces(modo):
 
 
 def test_proyecto_de_ejemplo():
-    proyecto = cargar_proyecto()
+    proyecto = cargar_proyecto(PLAN)
     assert len(proyecto.hojas()) == 4 and len(proyecto.alternativas) == 5
     matrices = Analisis(proyecto).a_dict()["matrices"]
     assert len(matrices) == 5 and all(m["cr"] <= 0.10 for m in matrices)
 
 
 def test_analisis_serializable_y_restablecer():
-    an = Analisis(cargar_proyecto())
+    an = Analisis(cargar_proyecto(PLAN))
     inicial = an.a_dict()
     json.dumps(inicial, allow_nan=False)
     an.fijar_peso(0.9)

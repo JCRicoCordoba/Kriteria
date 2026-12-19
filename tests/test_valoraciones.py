@@ -1,4 +1,4 @@
-"""Sensibilidad de las valoraciones, con el caso Hornachuelos y contra fuerza bruta."""
+"""Sensibilidad de las valoraciones, con el caso de referencia y contra fuerza bruta."""
 
 import json
 from pathlib import Path
@@ -8,7 +8,8 @@ import pytest
 
 from kriteria.core import Analisis, cargar_proyecto, notas_criticas, sintetizar
 
-RUTA = Path(__file__).resolve().parent.parent / "ejemplos" / "hornachuelos.json"
+RUTA = Path(__file__).resolve().parent / "datos" / "referencia.json"
+PLAN = RUTA.with_name("plan_municipal.json")
 ESCALA = (1, 9)
 
 
@@ -49,7 +50,7 @@ def _comprobar(notas, pesos, modo):
 
 
 @pytest.mark.parametrize("modo", ["distributivo", "ideal"])
-def test_hornachuelos_frente_a_fuerza_bruta(modo):
+def test_referencia_frente_a_fuerza_bruta(modo):
     an = Analisis(cargar_proyecto(RUTA))
     _comprobar(an.locales, an.pesos_base, modo)
 
@@ -77,7 +78,7 @@ def test_datos_para_la_interfaz():
     an.fijar_peso(0.9)
     assert an.a_dict()["notas"] == d["notas"]
     # Con comparaciones por pares no hay notas que variar.
-    assert Analisis(cargar_proyecto()).a_dict()["notas"] is None
+    assert Analisis(cargar_proyecto(PLAN)).a_dict()["notas"] is None
 
 
 def test_rechaza_notas_fuera_de_la_escala(tmp_path):

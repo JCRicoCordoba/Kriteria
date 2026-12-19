@@ -1,6 +1,6 @@
 """Exporta todas las figuras de un proyecto a SVG y PNG 2x.
 
-Uso: python tools/figuras.py ejemplos/hornachuelos.json docs/hornachuelos [--tema oscuro]
+Uso: python tools/figuras.py kriteria/ejemplos/ejemplo_01.json docs/ejemplo_01 [--tema oscuro]
 """
 
 import argparse
