@@ -271,6 +271,10 @@ Python calcula y envía el estado completo en JSON; las figuras solo dibujan y d
 
 - Generar el apartado de la memoria en **Word**, con la plantilla del usuario y las justificaciones por alternativa y criterio.
 
+## Licencia
+
+Las condiciones de uso están en el fichero [LICENSE](LICENSE).
+
 ## Componentes de terceros
 
 - [d3](https://d3js.org) 7.9.0, licencia ISC, incluido en `kriteria/ui/web/vendor/` con su licencia.
