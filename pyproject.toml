@@ -7,6 +7,9 @@ name = "kriteria"
 version = "0.1.0"
 description = "Kriteria: decisión multicriterio (AHP) de escritorio para Windows y Linux"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "José Carlos Rico Córdoba" }]
 requires-python = ">=3.12"
 dependencies = ["numpy>=2.0", "openpyxl>=3.1", "PySide6>=6.8"]
 

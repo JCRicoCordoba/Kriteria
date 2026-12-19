@@ -295,7 +295,7 @@ Python calcula y envía el estado completo en JSON; las figuras solo dibujan y d
 
 ## Licencia
 
-Las condiciones de uso están en el fichero [LICENSE](LICENSE).
+Kriteria es software libre con [licencia MIT](LICENSE): se puede usar, copiar, modificar y distribuir, también con fines comerciales, siempre que se conserve el aviso de autoría y de licencia.
 
 ## Componentes de terceros
 

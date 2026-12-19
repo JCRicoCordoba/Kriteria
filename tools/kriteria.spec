@@ -6,6 +6,7 @@ RAIZ = Path(SPECPATH).parent
 PAQUETE = RAIZ / "kriteria"
 datos = [(str(f), str(f.parent.relative_to(RAIZ))) for f in PAQUETE.rglob("*")
          if f.suffix in {".json", ".html", ".css", ".js", ".png", ".txt", ".md"} or f.name.startswith("LICENSE")]
+datos.append((str(RAIZ / "LICENSE"), "."))  # licencia de Kriteria, junto al programa
 
 a = Analysis([str(PAQUETE / "__main__.py")], pathex=[str(RAIZ)], datas=datos,
              excludes=["tkinter", "pytest", "pypdf"])
