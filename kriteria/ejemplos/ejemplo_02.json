@@ -1,0 +1,387 @@
+{
+  "formato": 2,
+  "nombre": "Ejemplo 02. Evitar el desastre de Annual",
+  "descripcion": "Caso didáctico basado en el Expediente Picasso (1922). Los juicios y las notas son una recreación para aprender a usar Kriteria, no una reconstrucción histórica rigurosa.",
+  "metodo": "autovector",
+  "modo": "distributivo",
+  "raiz": {
+    "id": "objetivo",
+    "codigo": "",
+    "nombre": "Evitar el desastre de Annual",
+    "descripcion": "Comandancia General de Melilla, junio de 1921. El 1 de junio la harka rifeña ha tomado la posición de Abarrán, recién ocupada en el avance hacia la bahía de Alhucemas. Los 19.923 hombres disponibles se reparten en más de un centenar de posiciones dispersas, con cabilas armadas a retaguardia. Siete semanas después, entre el 22 de julio y el 9 de agosto, caerán Igueriben, Annual, Dríus y Monte Arruit, con entre 8.000 y 13.000 muertos según las fuentes. ¿Qué habría que haber hecho?",
+    "hijos": [
+      {
+        "id": "vid",
+        "codigo": "VID",
+        "nombre": "Seguridad de las tropas",
+        "descripcion": "Riesgo para la vida de los soldados, en su mayoría de reemplazo. Más es más seguro.",
+        "hijos": [],
+        "pesos": {
+          "metodo": "pares",
+          "juicios": {},
+          "directos": {}
+        },
+        "valoracion": {
+          "metodo": "rating",
+          "juicios": {},
+          "escala": "e1",
+          "ratings": {
+            "alt0": "n5",
+            "alt1": "n2",
+            "alt2": "n2",
+            "alt3": "n3"
+          },
+          "unidad": "",
+          "direccion": "max",
+          "transformacion": "proporcional",
+          "rango": null,
+          "valores": {},
+          "intervalos": {
+            "directa": {},
+            "rating": {}
+          }
+        },
+        "justificaciones": {
+          "alt0": "El expediente lo califica de avance temerario en territorio insumiso, fiando en el azar y contando con la «estrella», sin aprender de Abarrán.",
+          "alt1": "Las tropas se quedan en posiciones conocidas, pero muchas siguen aisladas, sin agua y difíciles de socorrer.",
+          "alt2": "Se abandonan las posiciones más expuestas antes del ataque, de forma ordenada y con apoyo, no en una huida desordenada como la del 22 de julio.",
+          "alt3": "Reduce el peligro de un levantamiento a retaguardia, pero no protege por sí sola a las posiciones del frente."
+        }
+      },
+      {
+        "id": "lin",
+        "codigo": "LIN",
+        "nombre": "Posiciones a guarnecer",
+        "descripcion": "Número de posiciones que hay que guarnecer y abastecer. Menos es mejor: con 19.923 hombres, cada posición más diluye la defensa. Estimación propia, con un intervalo.",
+        "hijos": [],
+        "pesos": {
+          "metodo": "pares",
+          "juicios": {},
+          "directos": {}
+        },
+        "valoracion": {
+          "metodo": "directa",
+          "juicios": {},
+          "escala": null,
+          "ratings": {},
+          "unidad": "posiciones",
+          "direccion": "min",
+          "transformacion": "lineal",
+          "rango": [
+            60,
+            160
+          ],
+          "valores": {
+            "alt0": 145,
+            "alt1": 130,
+            "alt2": 90,
+            "alt3": 125
+          },
+          "intervalos": {
+            "directa": {
+              "alt0": [
+                135,
+                160
+              ],
+              "alt1": [
+                120,
+                140
+              ],
+              "alt2": [
+                75,
+                105
+              ],
+              "alt3": [
+                115,
+                135
+              ]
+            },
+            "rating": {}
+          }
+        },
+        "justificaciones": {
+          "alt0": "Cada paso hacia Alhucemas añade posiciones nuevas, como Igueriben, con una «densidad absurda» de tropas en cada una, según el expediente.",
+          "alt1": "Se mantienen las cerca de 130 posiciones que acabaron abandonándose.",
+          "alt2": "Una línea más corta, apoyada en Dríus y Batel, concentra la fuerza y permite escalonar líneas de repliegue, lo que el expediente echó en falta.",
+          "alt3": "Desarmar las cabilas sometidas permite cerrar algunas posiciones de vigilancia a retaguardia."
+        }
+      },
+      {
+        "id": "ret",
+        "codigo": "RET",
+        "nombre": "Control de la retaguardia",
+        "descripcion": "Capacidad de evitar que las cabilas sometidas se levanten a espaldas del frente. Se valora comparando las alternativas por pares.",
+        "hijos": [],
+        "pesos": {
+          "metodo": "pares",
+          "juicios": {},
+          "directos": {}
+        },
+        "valoracion": {
+          "metodo": "pares",
+          "juicios": {
+            "alt0": {
+              "alt1": "1/3",
+              "alt2": "1/4",
+              "alt3": "1/8"
+            },
+            "alt1": {
+              "alt2": "1/2",
+              "alt3": "1/5"
+            },
+            "alt2": {
+              "alt3": "1/3"
+            }
+          },
+          "escala": null,
+          "ratings": {},
+          "unidad": "",
+          "direccion": "max",
+          "transformacion": "proporcional",
+          "rango": null,
+          "valores": {},
+          "intervalos": {
+            "directa": {},
+            "rating": {}
+          }
+        },
+        "justificaciones": {
+          "alt0": "Concentra todas las fuerzas en el frente y deja desguarnecidas la retaguardia y la plaza de Melilla.",
+          "alt1": "Mantiene las fuerzas donde están, pero las cabilas de retaguardia siguen armadas.",
+          "alt2": "Libera tropas para vigilar la retaguardia y el camino de Melilla.",
+          "alt3": "Ataca la causa que señalan varios testigos: dejar armadas las cabilas a retaguardia. Núñez de Prado declaró que el desarme general habría ayudado a evitar el desastre."
+        }
+      },
+      {
+        "id": "man",
+        "codigo": "MAN",
+        "nombre": "Respaldo del mando",
+        "descripcion": "Acuerdo con las instrucciones del Alto Comisario, que pedía no forzar los avances hasta tener la preparación política y los medios necesarios.",
+        "hijos": [],
+        "pesos": {
+          "metodo": "pares",
+          "juicios": {},
+          "directos": {}
+        },
+        "valoracion": {
+          "metodo": "rating",
+          "juicios": {},
+          "escala": "e1",
+          "ratings": {
+            "alt0": "n5",
+            "alt1": "n1",
+            "alt2": "n3",
+            "alt3": "n2"
+          },
+          "unidad": "",
+          "direccion": "max",
+          "transformacion": "proporcional",
+          "rango": null,
+          "valores": {},
+          "intervalos": {
+            "directa": {},
+            "rating": {}
+          }
+        },
+        "justificaciones": {
+          "alt0": "Contradice las instrucciones: el Alto Comisario advirtió que «nada apremiaba» y que solo se avanzara con la preparación política y los medios asegurados.",
+          "alt1": "Es lo que pedía el Alto Comisario tras Abarrán: no operar sobre Tensamán ni Beni Urriaguel.",
+          "alt2": "Exige su autorización y una explicación al Gobierno, que podría verlo como una retirada.",
+          "alt3": "Encaja con la acción política que pedía el Alto Comisario, aunque requiere tiempo y dinero."
+        }
+      },
+      {
+        "id": "pol",
+        "codigo": "POL",
+        "nombre": "Objetivo político",
+        "descripcion": "Avance hacia el objetivo de pacificar el Rif y llegar a Alhucemas, y prestigio ante las cabilas.",
+        "hijos": [],
+        "pesos": {
+          "metodo": "pares",
+          "juicios": {},
+          "directos": {}
+        },
+        "valoracion": {
+          "metodo": "rating",
+          "juicios": {},
+          "escala": "e1",
+          "ratings": {
+            "alt0": "n2",
+            "alt1": "n3",
+            "alt2": "n4",
+            "alt3": "n2"
+          },
+          "unidad": "",
+          "direccion": "max",
+          "transformacion": "proporcional",
+          "rango": null,
+          "valores": {},
+          "intervalos": {
+            "directa": {},
+            "rating": {}
+          }
+        },
+        "justificaciones": {
+          "alt0": "Es el camino más directo a Alhucemas, el objetivo del Comandante general, si sale bien.",
+          "alt1": "Aplaza el objetivo sin renunciar a él.",
+          "alt2": "Las cabilas pueden verlo como una señal de debilidad, y en Madrid como un fracaso.",
+          "alt3": "Recupera a los jefes indígenas que perdieron sus pensiones y deja de despreciar la influencia de los Abd el-Krim, a quienes nadie creía capaces de reunir una harka."
+        }
+      },
+      {
+        "id": "med",
+        "codigo": "MED",
+        "nombre": "Medios y coste",
+        "descripcion": "Refuerzos, material y dinero que habría que pedir a Madrid. Más es menos exigente.",
+        "hijos": [],
+        "pesos": {
+          "metodo": "pares",
+          "juicios": {},
+          "directos": {}
+        },
+        "valoracion": {
+          "metodo": "rating",
+          "juicios": {},
+          "escala": "e1",
+          "ratings": {
+            "alt0": "n5",
+            "alt1": "n3",
+            "alt2": "n2",
+            "alt3": "n3"
+          },
+          "unidad": "",
+          "direccion": "max",
+          "transformacion": "proporcional",
+          "rango": null,
+          "valores": {},
+          "intervalos": {
+            "directa": {},
+            "rating": {}
+          }
+        },
+        "justificaciones": {
+          "alt0": "El Comandante general reclamaba refuerzos que no llegaban; sin ellos, el avance carecía de medios adecuados.",
+          "alt1": "Hay que fortificar, llevar agua y municiones y construir caminos a las posiciones.",
+          "alt2": "Necesita pocos medios nuevos, aunque el repliegue debe protegerse con las columnas.",
+          "alt3": "Hay que pagar pensiones, nombrar caídes y custodiar las armas recogidas."
+        }
+      }
+    ],
+    "pesos": {
+      "metodo": "pares",
+      "juicios": {
+        "vid": {
+          "lin": 2,
+          "ret": 2,
+          "man": 3,
+          "pol": 5,
+          "med": 4
+        },
+        "lin": {
+          "ret": 1,
+          "man": 2,
+          "pol": 3,
+          "med": 3
+        },
+        "ret": {
+          "man": 2,
+          "pol": 3,
+          "med": 2
+        },
+        "man": {
+          "pol": 2,
+          "med": 1
+        },
+        "pol": {
+          "med": "1/2"
+        }
+      },
+      "directos": {}
+    },
+    "valoracion": {
+      "metodo": "pares",
+      "juicios": {},
+      "escala": null,
+      "ratings": {},
+      "unidad": "",
+      "direccion": "max",
+      "transformacion": "proporcional",
+      "rango": null,
+      "valores": {},
+      "intervalos": {
+        "directa": {},
+        "rating": {}
+      }
+    },
+    "justificaciones": {}
+  },
+  "alternativas": [
+    {
+      "id": "alt0",
+      "codigo": "Alt. 0",
+      "nombre": "Alt. 0 · Seguir avanzando hacia Alhucemas",
+      "descripcion": "Seguir avanzando hacia Alhucemas",
+      "detalle": "Se mantiene el plan del Comandante general Fernández Silvestre: ocupar Igueriben y seguir hacia la bahía de Alhucemas. Es lo que se hizo.",
+      "activa": true
+    },
+    {
+      "id": "alt1",
+      "codigo": "Alt. 1",
+      "nombre": "Alt. 1 · Detener el avance y consolidar la línea",
+      "descripcion": "Detener el avance y consolidar la línea",
+      "detalle": "Se detiene el avance, se fortifican y abastecen las posiciones y se preparan líneas escalonadas de apoyo para un posible repliegue.",
+      "activa": true
+    },
+    {
+      "id": "alt2",
+      "codigo": "Alt. 2",
+      "nombre": "Alt. 2 · Rectificar el frente a Dríus y Batel",
+      "descripcion": "Rectificar el frente a Dríus y Batel",
+      "detalle": "Se abandonan de forma ordenada Annual, Igueriben y las posiciones más expuestas, y se defiende una línea más corta apoyada en Dríus y Batel.",
+      "activa": true
+    },
+    {
+      "id": "alt3",
+      "codigo": "Alt. 3",
+      "nombre": "Alt. 3 · Acción política en las cabilas",
+      "descripcion": "Acción política en las cabilas",
+      "detalle": "Se desarman las cabilas de retaguardia, se restablecen las pensiones a sus jefes y se busca el acuerdo con la familia Abd el-Krim, de Beni Urriaguel.",
+      "activa": true
+    }
+  ],
+  "escalas": [
+    {
+      "id": "e1",
+      "nombre": "Cinco niveles",
+      "metodo": "directo",
+      "juicios": {},
+      "niveles": [
+        {
+          "id": "n1",
+          "nombre": "Muy alto",
+          "valor": 1
+        },
+        {
+          "id": "n2",
+          "nombre": "Alto",
+          "valor": 0.75
+        },
+        {
+          "id": "n3",
+          "nombre": "Medio",
+          "valor": 0.5
+        },
+        {
+          "id": "n4",
+          "nombre": "Bajo",
+          "valor": 0.25
+        },
+        {
+          "id": "n5",
+          "nombre": "Muy bajo",
+          "valor": 0
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from kriteria.core import Analisis, cargar_proyecto, curva_gradiente, peso_critico
+from kriteria.core.modelo import EJEMPLO_02
 
 RUTA = Path(__file__).resolve().parent / "datos" / "referencia.json"
 PLAN = RUTA.with_name("plan_municipal.json")
@@ -75,9 +76,20 @@ def test_proyecto_exige_una_sola_forma_de_valorar(tmp_path):
 
 
 def test_ejemplo_01_es_el_proyecto_por_defecto():
-    """Kriteria se abre con el caso didáctico de 1492, y Colón gana con margen."""
+    """Kriteria se abre con el caso didáctico de 1492, y gana Colón con las Capitulaciones de Santa Fe."""
     an = Analisis(cargar_proyecto())
     d = an.a_dict()
     assert d["modelo"]["nombre"].startswith("Ejemplo 01")
     assert d["consistencia"]["cr"] * 100 == pytest.approx(1.56, abs=0.01)
-    assert [100 * a["prioridad"] for a in d["alternativas"]] == pytest.approx([28.07, 29.76, 42.17], abs=0.01)
+    assert [100 * a["prioridad"] for a in d["alternativas"]] == pytest.approx(
+        [22.69, 24.01, 23.62, 29.69], abs=0.01)
+
+
+def test_ejemplo_02_annual():
+    """Segundo ejemplo: seguir avanzando hacia Alhucemas, lo que se hizo, es la peor alternativa."""
+    d = Analisis(cargar_proyecto(EJEMPLO_02)).a_dict()
+    assert d["modelo"]["nombre"].startswith("Ejemplo 02")
+    assert all(m["cr"] < 0.1 for m in d["matrices"])
+    prioridades = [100 * a["prioridad"] for a in d["alternativas"]]
+    assert prioridades == pytest.approx([5.09, 28.31, 33.89, 32.70], abs=0.01)
+    assert min(prioridades) == prioridades[0]

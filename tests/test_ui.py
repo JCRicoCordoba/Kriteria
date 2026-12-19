@@ -213,3 +213,18 @@ def test_autoria_y_enlace(ventana, monkeypatch):
 
 def test_sin_errores_de_javascript(ventana):
     assert ventana.pagina.errores == []
+
+
+def test_menu_de_ejemplos():
+    """Archivo › Ejemplos abre los dos casos didácticos, sin ruta para no sobrescribirlos al guardar."""
+    v = abrir_ventana(Analisis(cargar_proyecto()))
+    try:
+        archivo = v.menuBar().actions()[0].menu()
+        ejemplos = next(a.menu() for a in archivo.actions() if a.menu() and a.text() == "Ejemplos")
+        assert [a.text() for a in ejemplos.actions()] == ["La empresa de 1492", "Evitar el desastre de Annual"]
+        for accion, nombre in zip(ejemplos.actions()[::-1], ("Ejemplo 02", "Ejemplo 01")):
+            accion.trigger()
+            pausa(2000)
+            assert v.modelo.datos["nombre"].startswith(nombre) and v.modelo.ruta is None
+    finally:
+        cerrar(v)

@@ -22,7 +22,9 @@ from pathlib import Path
 
 FORMATO = 2
 RAIZ = "objetivo"
-EJEMPLO = Path(__file__).resolve().parent.parent / "ejemplos" / "ejemplo_01.json"
+EJEMPLOS = Path(__file__).resolve().parent.parent / "ejemplos"
+EJEMPLO = EJEMPLOS / "ejemplo_01.json"
+EJEMPLO_02 = EJEMPLOS / "ejemplo_02.json"
 
 METODOS_PESOS = ("pares", "directo")
 METODOS_VALORACION = ("pares", "rating", "directa")

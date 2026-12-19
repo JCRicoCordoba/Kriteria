@@ -130,10 +130,14 @@ al volver a abrirla ofrece recuperar lo que no se había guardado.
 ## Caso de ejemplo: la empresa de 1492
 
 Kriteria se abre con un caso didáctico inspirado en la historia, pensado para aprender sin conocer el método.
-En la primavera de 1492, terminada la guerra de Granada, la Corona de Castilla debe decidir en qué invertir sus
-escasos recursos. Un navegante genovés, Cristóbal Colón, propone llegar a las Indias navegando hacia el oeste.
+En la primavera de 1492, terminada la guerra de Granada, la Corona debe decidir en qué invertir sus escasos
+recursos. Un navegante genovés, Cristóbal Colón, propone llegar a Asia navegando hacia el oeste. Calcula que
+Cipango está a unas 2.400 millas de Canarias; en realidad Asia está a más de 10.000, y nadie sabe que hay un
+continente en medio.
 
-- **Tres alternativas**: no emprender nada nuevo, completar la conquista de las Canarias o financiar el viaje de Colón.
+- **Cuatro alternativas**: no financiar el viaje, como aconsejó la junta de expertos; dar prioridad a la política
+  mediterránea y africana de Fernando; financiar a Colón con condiciones rebajadas, o aceptar las Capitulaciones
+  de Santa Fe.
 - **Siete criterios**: riqueza y comercio, seguridad de la empresa, coste para la Hacienda, ventaja frente a
   Portugal, expansión de la fe, medios disponibles y apoyos en la corte.
 - **Las tres formas de valorar**: una escala de cinco niveles en la mayoría de los criterios, un valor directo
@@ -142,24 +146,48 @@ escasos recursos. Un navegante genovés, Cristóbal Colón, propone llegar a las
 
 | Alternativa | Prioridad global |
 |---|---:|
-| 🥇 Alt. 2 · Financiar el viaje de Colón | **42,17 %** |
-| 🥈 Alt. 1 · Completar la conquista de las Canarias | 29,76 % |
-| 🥉 Alt. 0 · No emprender nada nuevo | 28,07 % |
+| 🥇 Alt. 3 · Colón con las Capitulaciones de Santa Fe | **29,69 %** |
+| 🥈 Alt. 1 · Política mediterránea y africana | 24,01 % |
+| 🥉 Alt. 2 · Colón con condiciones rebajadas | 23,62 % |
+| Alt. 0 · No financiar el viaje | 22,69 % |
 
 Razón de consistencia de los criterios: **RC = 1,56 %**, por debajo del límite del 10 %.
 
 ![Ranking del ejemplo](docs/ejemplo_01/a-ranking@2x.png)
 
 ¿Y si la Corona hubiera sido más prudente? En la pestaña **Sensibilidad** se ve que Colón deja de ganar si la
-seguridad de la empresa pesa más del 41,5 %, casi el doble que en el proyecto: justo lo que pensaban los expertos
-que rechazaron su plan.
+seguridad de la empresa pesa más del 34,4 % (en el proyecto pesa el 22,2 %): justo lo que pensaban los expertos
+que rechazaron su plan. Y regatear con Colón no compensa: con condiciones rebajadas la Corona se quedaría con más
+riqueza, pero arriesgaría perder el viaje y la ventaja frente a Portugal.
 
 > Los juicios y las notas son una recreación para aprender a usar Kriteria, no una reconstrucción histórica rigurosa.
 
-Para regenerar sus figuras (en `docs/ejemplo_01`, en SVG y PNG 2x):
+### Segundo ejemplo: evitar el desastre de Annual
+
+En **Archivo › Ejemplos** hay un segundo caso, basado en el
+[Expediente Picasso](https://es.wikipedia.org/wiki/Expediente_Picasso). Junio de 1921: la harka rifeña acaba de
+tomar Abarrán y los 19.923 hombres de la Comandancia de Melilla se reparten en más de un centenar de posiciones
+dispersas, con cabilas armadas a retaguardia. ¿Qué habría que haber hecho para evitar el desastre?
+
+| Alternativa | Prioridad global |
+|---|---:|
+| 🥇 Alt. 2 · Rectificar el frente a Dríus y Batel | **33,89 %** |
+| 🥈 Alt. 3 · Acción política en las cabilas | 32,70 % |
+| 🥉 Alt. 1 · Detener el avance y consolidar la línea | 28,31 % |
+| Alt. 0 · Seguir avanzando hacia Alhucemas | 5,09 % |
+
+Seis criterios: seguridad de las tropas, posiciones a guarnecer (valor directo, con intervalo), control de la
+retaguardia (por pares), respaldo del mando, objetivo político y medios. Lo que se hizo, seguir avanzando, es con
+diferencia la peor alternativa. Entre las otras tres la decisión es ajustada: si el control de la retaguardia pesa
+más del 21,4 %, gana la acción política en las cabilas.
+
+![Ranking del segundo ejemplo](docs/ejemplo_02/a-ranking@2x.png)
+
+Para regenerar sus figuras (en `docs/ejemplo_01` y `docs/ejemplo_02`, en SVG y PNG 2x):
 
 ```bash
 python tools/figuras.py kriteria/ejemplos/ejemplo_01.json docs/ejemplo_01
+python tools/figuras.py kriteria/ejemplos/ejemplo_02.json docs/ejemplo_02
 ```
 
 ---
@@ -263,7 +291,7 @@ Kriteria no se queda en mover los pesos: responde a cuatro preguntas.
 python -m pytest
 ```
 
-Hay 109 pruebas del núcleo de cálculo, del editor, de la interfaz, del ejemplo y de un caso real de referencia, sin nombres, cuyas cifras deben coincidir con las de su memoria. Las de interfaz
+Hay 111 pruebas del núcleo de cálculo, del editor, de la interfaz, de los dos ejemplos y de un caso real de referencia, sin nombres, cuyas cifras deben coincidir con las de su memoria. Las de interfaz
 abren una ventana real durante unos segundos; en un Linux sin pantalla, ejecútalas con `xvfb-run`.
 
 ---
@@ -275,7 +303,7 @@ kriteria/core/         modelo editable, cálculo (numpy) y tablas, sin dependenc
 kriteria/i18n/         textos en inglés; la clave es el texto en español
 kriteria/ui/           ventana PySide6, puente QWebChannel, importación y exportación
 kriteria/ui/web/       página local: editor, figuras d3 y temas
-kriteria/ejemplos/     ejemplo_01.json, el caso didáctico con el que se abre Kriteria
+kriteria/ejemplos/     ejemplo_01.json (1492), con el que se abre Kriteria, y ejemplo_02.json (Annual)
 tests/                 pruebas del núcleo y de la interfaz
 tests/datos/           proyectos que usan las pruebas
 tools/capturas.py      regenera docs/capturas

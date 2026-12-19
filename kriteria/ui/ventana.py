@@ -15,6 +15,7 @@ from PySide6.QtWidgets import QFileDialog, QLabel, QMainWindow, QMenu, QMessageB
 
 from kriteria import AUTORIA, REPOSITORIO, __version__
 from kriteria.core import Analisis, ErrorModelo, Modelo, cargar_proyecto
+from kriteria.core.modelo import EJEMPLO, EJEMPLO_02
 from kriteria.core.tablas import exportar_excel
 from kriteria.i18n import IDIOMAS, Traductor
 
@@ -142,7 +143,8 @@ class VentanaPrincipal(QMainWindow):
         self.acciones: dict[str, QAction] = {}
         accion("nuevo", "Nuevo", self.nuevo, "Ctrl+N")
         accion("abrir", "Abrir…", self.abrir, "Ctrl+O")
-        accion("ejemplo", "Abrir el ejemplo", self.abrir_ejemplo)
+        accion("ejemplo", "La empresa de 1492", self.abrir_ejemplo)
+        accion("ejemplo_02", "Evitar el desastre de Annual", lambda: self.abrir_ejemplo(EJEMPLO_02))
         accion("guardar", "Guardar", self.guardar, "Ctrl+S")
         accion("guardar_como", "Guardar como…", self.guardar_como, "Ctrl+Shift+S")
         accion("importar", "Importar alternativas…", self.importar, "Ctrl+I")
@@ -172,7 +174,8 @@ class VentanaPrincipal(QMainWindow):
         archivo.addActions([ac["nuevo"], ac["abrir"]])
         self.menu_recientes = archivo.addMenu(t("Recientes"))
         self._llenar_recientes()
-        archivo.addAction(ac["ejemplo"])
+        ejemplos = archivo.addMenu(t("Ejemplos"))
+        ejemplos.addActions([ac["ejemplo"], ac["ejemplo_02"]])
         archivo.addSeparator()
         archivo.addActions([ac["guardar"], ac["guardar_como"]])
         archivo.addSeparator()
@@ -352,10 +355,10 @@ class VentanaPrincipal(QMainWindow):
                 self.abrir_ruta(Path(ruta))
         self._con_lo_escrito(hacer)
 
-    def abrir_ejemplo(self) -> None:
+    def abrir_ejemplo(self, ruta: Path = EJEMPLO) -> None:
         def hacer() -> None:
             if self._se_puede_dejar():
-                modelo = cargar_proyecto()
+                modelo = cargar_proyecto(ruta)
                 modelo.ruta = None  # guardar no debe modificar el ejemplo instalado
                 self._estrenar(modelo, "ranking")
         self._con_lo_escrito(hacer)

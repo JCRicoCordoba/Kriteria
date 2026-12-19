@@ -6,7 +6,6 @@
  "(sin nombre)": "(unnamed)",
  "100 %: la mejor en todo": "100%: best at everything",
  "A&yuda": "&Help",
- "Abrir el ejemplo": "Open the example",
  "Abrir proyecto": "Open project",
  "Abrir…": "Open…",
  "Acerca de Kriteria": "About Kriteria",
@@ -488,5 +487,8 @@
  "Se da en": "Occurs in",
  "Reúne": "Share of defeats",
  "valoraciones con mínimo o máximo propio: {n}": "scores with their own minimum or maximum: {n}",
- "{alternativa} en {criterio}": "{alternativa} on {criterio}"
+ "{alternativa} en {criterio}": "{alternativa} on {criterio}",
+ "La empresa de 1492": "The 1492 enterprise",
+ "Evitar el desastre de Annual": "Avoiding the Annual disaster",
+ "Ejemplos": "Examples"
 }

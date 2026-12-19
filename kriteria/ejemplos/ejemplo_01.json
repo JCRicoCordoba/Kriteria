@@ -8,13 +8,13 @@
     "id": "objetivo",
     "codigo": "",
     "nombre": "La empresa de 1492",
-    "descripcion": "Primavera de 1492. Terminada la guerra de Granada, la Corona de Castilla debe decidir en qué empresa invertir sus escasos recursos. Un navegante genovés, Cristóbal Colón, propone llegar a las Indias navegando hacia el oeste.",
+    "descripcion": "Primavera de 1492, en el real de Santa Fe. Terminada la guerra de Granada, la Corona debe decidir en qué empresa invierte sus escasos recursos. Un navegante genovés, Cristóbal Colón, propone llegar a Asia (Cipango, Catay y las tierras del Gran Kan) navegando hacia el oeste. Calcula que Cipango está a unas 2.400 millas de Canarias; en realidad Asia está a más de 10.000, y nadie en Europa sabe que hay un continente en medio.",
     "hijos": [
       {
         "id": "riq",
         "codigo": "RIQ",
         "nombre": "Riqueza y comercio",
-        "descripcion": "Ingresos que la empresa podría traer a la Corona: especias, oro, azúcar, tributos y rutas de comercio.",
+        "descripcion": "Ingresos que la empresa podría traer a la Corona: especias, oro, rentas y rutas de comercio.",
         "hijos": [],
         "pesos": {
           "metodo": "pares",
@@ -28,7 +28,8 @@
           "ratings": {
             "alt0": "n4",
             "alt1": "n3",
-            "alt2": "n1"
+            "alt2": "n1",
+            "alt3": "n2"
           },
           "unidad": "",
           "direccion": "max",
@@ -41,9 +42,10 @@
           }
         },
         "justificaciones": {
-          "alt0": "No abre ninguna fuente de ingresos nueva. La Corona conserva lo que tiene, pero el comercio de las especias sigue en manos de venecianos, genoveses y, cada vez más, portugueses.",
-          "alt1": "Las islas que faltan por conquistar ofrecen azúcar, orchilla y ganado, y un puerto seguro en el Atlántico. Son ingresos conocidos y moderados.",
-          "alt2": "Si Colón llega a Asia por el oeste, Castilla tendría acceso directo a las especias y al oro de las Indias sin pasar por intermediarios. Es la mayor recompensa posible, aunque incierta."
+          "alt0": "No abre ninguna fuente de ingresos nueva. El comercio de las especias sigue en manos de venecianos, genoveses y, cada vez más, portugueses.",
+          "alt1": "El Rosellón y la Cerdaña devuelven rentas a la Corona de Aragón y las plazas del norte de África protegen el comercio del Mediterráneo occidental. Son ingresos conocidos y moderados.",
+          "alt2": "Si Colón llega a Asia y acepta condiciones modestas, casi todo el beneficio de las especias y del oro de las Indias sería para la Corona. Es la mayor recompensa posible, aunque incierta.",
+          "alt3": "Si llega a Asia, la recompensa es enorme, pero Colón se lleva el diezmo de las riquezas y puede participar con un octavo en todo el comercio de las nuevas tierras."
         }
       },
       {
@@ -63,8 +65,9 @@
           "escala": "e1",
           "ratings": {
             "alt0": "n1",
-            "alt1": "n3",
-            "alt2": "n4"
+            "alt1": "n2",
+            "alt2": "n5",
+            "alt3": "n4"
           },
           "unidad": "",
           "direccion": "max",
@@ -78,15 +81,16 @@
         },
         "justificaciones": {
           "alt0": "No se arriesga nada: no hay naves ni hombres en juego.",
-          "alt1": "Es una guerra conocida, cerca de bases ya conquistadas. La resistencia de los guanches ha sido dura en las islas anteriores, pero el resultado es previsible.",
-          "alt2": "Los expertos consultados en Portugal y en Castilla consideran que Colón calcula mal la distancia hasta Asia: el viaje sería demasiado largo para los víveres de tres naves. Nadie sabe qué hay entre Europa y Asia."
+          "alt1": "La recuperación del Rosellón puede negociarse con Francia; las plazas africanas exigen campañas, pero cerca de la costa andaluza y con tropas veteranas de Granada.",
+          "alt2": "Al riesgo del viaje se suma que Colón rechace las condiciones: ya se marchó de la corte una vez y amenazó con ofrecer su plan a Francia o a Inglaterra.",
+          "alt3": "La junta de expertos considera que Colón calcula mal la distancia hasta Asia: el viaje sería demasiado largo para los víveres de tres naves. Al menos, Colón se compromete a intentarlo."
         }
       },
       {
         "id": "cos",
         "codigo": "COS",
         "nombre": "Coste para la Hacienda",
-        "descripcion": "Dinero que tendría que adelantar la Hacienda real, en millones de maravedís. Menos es mejor. Tras diez años de guerra en Granada, las arcas están vacías.",
+        "descripcion": "Dinero que tendría que adelantar la Corona, en millones de maravedís. Menos es mejor. Tras diez años de guerra en Granada, las arcas están vacías.",
         "hijos": [],
         "pesos": {
           "metodo": "pares",
@@ -103,20 +107,25 @@
           "transformacion": "lineal",
           "rango": [
             0,
-            4
+            5
           ],
           "valores": {
             "alt0": 0,
-            "alt1": 2.5,
-            "alt2": 2
+            "alt1": 3,
+            "alt2": 2,
+            "alt3": 2
           },
           "intervalos": {
             "directa": {
               "alt1": [
-                1.5,
-                4
+                2,
+                5
               ],
               "alt2": [
+                1.5,
+                3
+              ],
+              "alt3": [
                 1.5,
                 3
               ]
@@ -126,15 +135,16 @@
         },
         "justificaciones": {
           "alt0": "No requiere gasto nuevo y permite sanear la Hacienda después de la guerra.",
-          "alt1": "Exige pagar tropas, naves y abastecimiento durante varias campañas. Parte puede financiarse con capital privado a cambio de tierras, pero el coste es incierto y puede crecer.",
-          "alt2": "Unos dos millones de maravedís para tres naves y noventa hombres. Puede reducirse con un préstamo de los fondos de la Santa Hermandad y con la aportación del propio Colón y de sus socios."
+          "alt1": "Exige diplomacia costosa con Francia y, en África, tropas, naves y abastecimiento durante varias campañas. El coste es incierto y puede crecer.",
+          "alt2": "Unos dos millones de maravedís para tres naves y noventa hombres. Con condiciones rebajadas es menos probable que Colón y sus socios aporten su parte.",
+          "alt3": "Unos dos millones de maravedís. Más de un millón lo adelanta el escribano de ración Luis de Santángel con fondos de la Santa Hermandad, y Colón aporta un octavo con sus socios."
         }
       },
       {
         "id": "por",
         "codigo": "POR",
         "nombre": "Ventaja frente a Portugal",
-        "descripcion": "Posición de Castilla frente a Portugal, que ya ha llegado al sur de África y busca la ruta de las Indias por el este.",
+        "descripcion": "Posición de la Corona frente a Portugal, que ya ha doblado el extremo sur de África y busca la ruta de las Indias por el este.",
         "hijos": [],
         "pesos": {
           "metodo": "pares",
@@ -147,8 +157,9 @@
           "escala": "e1",
           "ratings": {
             "alt0": "n5",
-            "alt1": "n3",
-            "alt2": "n1"
+            "alt1": "n4",
+            "alt2": "n3",
+            "alt3": "n1"
           },
           "unidad": "",
           "direccion": "max",
@@ -161,9 +172,10 @@
           }
         },
         "justificaciones": {
-          "alt0": "Portugal sigue avanzando: sus naves han doblado ya el extremo sur de África. Castilla se queda atrás en la carrera hacia las Indias.",
-          "alt1": "Asegura las islas que el tratado con Portugal reconoce a Castilla y una base en el Atlántico, pero no da acceso a las Indias.",
-          "alt2": "Es la única vía hacia Asia que no choca con lo pactado con Portugal, que reservó para sí la costa de África. Si sale bien, Castilla adelantaría a su rival."
+          "alt0": "Portugal sigue avanzando hacia la India por el sur de África. Castilla se queda atrás.",
+          "alt1": "El tratado de Alcáçovas reservó a Portugal la costa africana del Atlántico. Las plazas del Mediterráneo no dan acceso a las Indias.",
+          "alt2": "Si Colón rechaza las condiciones y se marcha, otra corona podría quedarse con la ruta del oeste.",
+          "alt3": "Es la única vía hacia Asia que no choca con lo pactado con Portugal. Si sale bien, Castilla adelantaría a su rival."
         }
       },
       {
@@ -182,10 +194,15 @@
           "juicios": {
             "alt0": {
               "alt1": "1/5",
-              "alt2": "1/7"
+              "alt2": "1/5",
+              "alt3": "1/7"
             },
             "alt1": {
-              "alt2": "1/2"
+              "alt2": 1,
+              "alt3": "1/2"
+            },
+            "alt2": {
+              "alt3": "1/2"
             }
           },
           "escala": null,
@@ -202,8 +219,9 @@
         },
         "justificaciones": {
           "alt0": "No lleva la fe a ningún pueblo nuevo.",
-          "alt1": "Supone la evangelización de los habitantes de las islas que quedan por conquistar.",
-          "alt2": "Abre la posibilidad de llegar a los grandes reinos de Asia, muy poblados, y de establecer contacto con el Gran Kan."
+          "alt1": "Prolonga la guerra contra el islam al otro lado del Estrecho, una idea muy querida por la Corona tras Granada.",
+          "alt2": "Abre la posibilidad de llegar a los grandes reinos de Asia, pero es menos probable que el viaje llegue a hacerse.",
+          "alt3": "Abre la posibilidad de llegar a los reinos de Asia y de establecer contacto con el Gran Kan. Colón promete dedicar los beneficios a recuperar Jerusalén."
         }
       },
       {
@@ -224,7 +242,8 @@
           "ratings": {
             "alt0": "n1",
             "alt1": "n2",
-            "alt2": "n3"
+            "alt2": "n4",
+            "alt3": "n3"
           },
           "unidad": "",
           "direccion": "max",
@@ -238,8 +257,9 @@
         },
         "justificaciones": {
           "alt0": "No necesita medios.",
-          "alt1": "Castilla cuenta con tropas veteranas de Granada y con bases en las islas ya conquistadas.",
-          "alt2": "Basta con tres naves pequeñas. Un puerto andaluz puede aportar dos carabelas y marinos con experiencia en el Atlántico, aunque reunir la tripulación no será fácil."
+          "alt1": "La Corona cuenta con tropas veteranas de Granada y con la flota de Aragón en el Mediterráneo.",
+          "alt2": "Sin el acuerdo de Colón y de sus socios será difícil reunir naves y tripulación.",
+          "alt3": "Basta con tres naves pequeñas. Palos puede aportar dos carabelas, y los hermanos Pinzón, marinos con experiencia en el Atlántico, ayudan a reunir la tripulación."
         }
       },
       {
@@ -260,7 +280,8 @@
           "ratings": {
             "alt0": "n3",
             "alt1": "n2",
-            "alt2": "n3"
+            "alt2": "n2",
+            "alt3": "n3"
           },
           "unidad": "",
           "direccion": "max",
@@ -273,9 +294,10 @@
           }
         },
         "justificaciones": {
-          "alt0": "Los consejeros prudentes la prefieren tras el esfuerzo de la guerra, pero otros temen perder la ocasión.",
-          "alt1": "Es una política continuista, que pocos discuten.",
-          "alt2": "Tiene a favor al escribano de ración, que ofrece el préstamo, y a algunos religiosos influyentes, y en contra a la junta de expertos que estudió el proyecto. Las condiciones que pide Colón, títulos y una parte de los beneficios, irritan a muchos."
+          "alt0": "Lo aconsejó la junta de expertos, pero otros temen perder la ocasión.",
+          "alt1": "Es la política que prefiere Fernando y que defienden los consejeros aragoneses.",
+          "alt2": "Agrada a los consejeros a quienes irritan las peticiones de Colón: títulos de almirante y virrey y una parte de los beneficios.",
+          "alt3": "Tiene a favor a Santángel, que ofrece el préstamo, y a algunos religiosos influyentes, y en contra a la junta de expertos y a quienes ven excesivas las condiciones."
         }
       }
     ],
@@ -339,25 +361,33 @@
     {
       "id": "alt0",
       "codigo": "Alt. 0",
-      "nombre": "Alt. 0 · No emprender nada nuevo",
-      "descripcion": "No emprender nada nuevo",
-      "detalle": "La Corona no financia ninguna empresa y dedica sus recursos a sanear la Hacienda y a gobernar el reino de Granada recién conquistado.",
+      "nombre": "Alt. 0 · No financiar el viaje",
+      "descripcion": "No financiar el viaje",
+      "detalle": "Se sigue el dictamen de la junta de expertos: la Corona no financia a Colón y dedica sus recursos a sanear la Hacienda y a gobernar el reino de Granada recién conquistado.",
       "activa": true
     },
     {
       "id": "alt1",
       "codigo": "Alt. 1",
-      "nombre": "Alt. 1 · Completar la conquista de las Canarias",
-      "descripcion": "Completar la conquista de las Canarias",
-      "detalle": "Se terminan de conquistar las islas que aún no dominan los castellanos, y se refuerza la presencia en el Atlántico cercano a África.",
+      "nombre": "Alt. 1 · Política mediterránea y africana",
+      "descripcion": "Política mediterránea y africana",
+      "detalle": "Se da prioridad a la política de Fernando: recuperar el Rosellón y la Cerdaña, en manos de Francia, y preparar la conquista de plazas en el norte de África.",
       "activa": true
     },
     {
       "id": "alt2",
       "codigo": "Alt. 2",
-      "nombre": "Alt. 2 · Financiar el viaje de Colón",
-      "descripcion": "Financiar el viaje de Colón",
-      "detalle": "Se firman unas capitulaciones con Colón y se financian tres naves para buscar una ruta a Asia por el oeste, a través del océano.",
+      "nombre": "Alt. 2 · Colón con condiciones rebajadas",
+      "descripcion": "Colón con condiciones rebajadas",
+      "detalle": "Se financia el viaje, pero sin los títulos de virrey y gobernador ni el diezmo que pide Colón. Puede que no acepte y se marche a ofrecer su plan a otra corona.",
+      "activa": true
+    },
+    {
+      "id": "alt3",
+      "codigo": "Alt. 3",
+      "nombre": "Alt. 3 · Colón con las Capitulaciones de Santa Fe",
+      "descripcion": "Colón con las Capitulaciones de Santa Fe",
+      "detalle": "Se aceptan las condiciones de Colón (almirante, virrey y gobernador, el diezmo de las riquezas y un octavo del comercio) y se financian tres naves para buscar Asia por el oeste.",
       "activa": true
     }
   ],
@@ -366,6 +396,7 @@
       "id": "e1",
       "nombre": "Cinco niveles",
       "metodo": "directo",
+      "juicios": {},
       "niveles": [
         {
           "id": "n1",
@@ -392,8 +423,7 @@
           "nombre": "Muy bajo",
           "valor": 0
         }
-      ],
-      "juicios": {}
+      ]
     }
   ]
 }
