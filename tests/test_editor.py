@@ -259,7 +259,7 @@ def test_ingles_sin_textos_pendientes(abrir, tmp_path):
         v.mostrar(figura)
         pausa(150)
         js(v, "(Kriteria.figuras[document.documentElement.dataset.vista].tabla, 1)")
-    assert len(v.disponibles) == 15
+    assert len(v.disponibles) == 19
     v.mostrar("ranking")
     pausa(900)
     assert js(v, "[...Kriteria.sinTraducir]") == []

@@ -32,6 +32,10 @@ NOMBRES = {
     "montecarlo": "k-montecarlo",
     "smaa": "l-smaa",
     "sobol": "m-sobol",
+    "flujo": "n-flujo",
+    "anillos": "o-anillos",
+    "ventajas": "p-ventajas-cruzadas",
+    "paralelas": "q-coordenadas-paralelas",
 }
 
 

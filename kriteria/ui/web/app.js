@@ -11,12 +11,14 @@
     ranking: "Ranking", contribuciones: "Aportes", sintesis: "Síntesis", pesos: "Pesos", jerarquia: "Jerarquía",
     matriz: "Juicios", consistencia: "Consistencia", perfil: "Perfil", dinamica: "Dinámica", sensibilidad: "Por criterio",
     comparada: "Todos los criterios", notas: "Valoraciones", smaa: "SMAA", sobol: "Sobol", montecarlo: "Monte Carlo",
+    flujo: "Flujo", anillos: "Anillos", ventajas: "Ventajas cruzadas", paralelas: "Coordenadas paralelas",
   };
   const SECCIONES = [
     { id: "modelo", titulo: "Modelo", vistas: ["modelo"] },
     { id: "resultados", titulo: "Resultados",
       vistas: ["ranking", "contribuciones", "sintesis", "pesos", "jerarquia", "matriz", "consistencia", "perfil"] },
     { id: "sensibilidad", titulo: "Sensibilidad", vistas: ["dinamica", "sensibilidad", "comparada", "notas", "smaa", "sobol", "montecarlo"] },
+    { id: "relaciones", titulo: "Relaciones", vistas: ["flujo", "anillos", "ventajas", "paralelas"] },
   ];
   const VARIACIONES = [0, 0.05, 0.1, 0.2, 0.3, 0.5];
   const seccionDe = (v) => SECCIONES.find((s) => s.vistas.includes(v));
@@ -32,6 +34,8 @@
     comparada: (d) => d.criterios.length > 1,
     notas: (d) => d.notas !== null,
     smaa: (d) => d.hojas.length > 1,
+    ventajas: (d) => d.alternativas.length > 1,
+    paralelas: (d) => d.hojas.length > 1 && d.alternativas.length > 1,
   };
   const disponible = (v) => v === "modelo" || (datos.completo ? (CONDICION[v]?.(datos) ?? true) : true);
 
@@ -354,6 +358,7 @@
   // API que usa Python.
   Object.assign(K, {
     exportar,
+    datos: () => datos, // los últimos recibidos de Python (para las pruebas)
     fijarVista: (v) => K.irA(v),
     irASeccion(id) {
       const s = SECCIONES.find((x) => x.id === id);

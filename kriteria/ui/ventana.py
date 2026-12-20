@@ -28,7 +28,8 @@ from .recuperacion import Recuperacion
 INDICE = Path(__file__).resolve().parent / "web" / "index.html"
 TEMAS = [("sistema", "Como el sistema", Qt.ColorScheme.Unknown), ("claro", "Claro", Qt.ColorScheme.Light),
          ("oscuro", "Oscuro", Qt.ColorScheme.Dark)]
-SECCIONES = [("modelo", "Modelo"), ("resultados", "Resultados"), ("sensibilidad", "Sensibilidad")]
+SECCIONES = [("modelo", "Modelo"), ("resultados", "Resultados"), ("sensibilidad", "Sensibilidad"),
+             ("relaciones", "Relaciones")]
 RECIENTES = 8
 EXTENSION = ".json"
 ENLACE = f'<a href="{REPOSITORIO}">{REPOSITORIO.removeprefix("https://")}</a>'

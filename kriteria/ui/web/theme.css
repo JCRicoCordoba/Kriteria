@@ -117,6 +117,18 @@ svg .referencia { stroke: var(--tinta); stroke-width: 1.5px; }
 svg .tirador { fill: var(--superficie); stroke: var(--tinta); stroke-width: 1.5px; }
 svg .ajustable:focus-visible { outline: 2px solid var(--tinta); }
 svg .leyenda-circulo { fill: none; stroke: var(--tinta-2); }
+/* Relaciones: flujo, anillos, ventajas cruzadas y coordenadas paralelas */
+svg .banda { fill-opacity: .45; transition: fill-opacity .15s; }
+svg .banda.resaltada { fill-opacity: .75; }
+svg .banda.atenuada { fill-opacity: .1; }
+svg .cuerda { fill-opacity: .72; stroke: var(--superficie); stroke-width: .5px; transition: fill-opacity .15s; }
+svg .cuerda.atenuada { fill-opacity: .1; }
+svg .sector { stroke: var(--superficie); stroke-width: 1px; }
+svg .centro { fill: var(--suave); }
+svg .eje-paralelo { stroke: var(--tinta-2); stroke-linecap: round; }
+svg .eje-paralelo.prioridad { stroke: var(--tinta); stroke-width: 2px; }
+svg .paralela { stroke-width: 2.5px; }
+svg .fila.atenuada { opacity: .15; }
 
 #tooltip {
   position: fixed; z-index: 10; pointer-events: none; max-width: 320px;

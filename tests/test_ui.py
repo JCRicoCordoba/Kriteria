@@ -151,7 +151,8 @@ def test_transicion_al_cambiar_modo(ventana):
 @pytest.mark.parametrize("figura,alto", [
     ("ranking", 240), ("sensibilidad", 380), ("contribuciones", None),
     ("pesos", None), ("matriz", None), ("perfil", None), ("comparada", None), ("sintesis", None),
-    ("consistencia", None), ("dinamica", None), ("montecarlo", None), ("smaa", None), ("sobol", None)])
+    ("consistencia", None), ("dinamica", None), ("montecarlo", None), ("smaa", None), ("sobol", None),
+    ("flujo", None), ("anillos", None), ("ventajas", None), ("paralelas", None)])
 def test_exportacion(ventana, tmp_path, figura, alto):
     ventana.mostrar(figura)
     pausa(200)
@@ -174,24 +175,29 @@ def test_exportacion(ventana, tmp_path, figura, alto):
     assert len(paginas[0].extract_text()) > 50
 
 
+# Textos que se salen del lienzo o se pisan en una figura.
+SOLAPES = """(n => { const s = Kriteria.figuras[n].svg(), L = s.getBoundingClientRect(), k = L.width / 928;
+    const c = [...s.querySelectorAll('text')].filter(t => t.textContent.trim()).map(t => {
+        const r = t.getBoundingClientRect(), h = r.height * 0.2;
+        return {t: t.textContent, x0: r.left, x1: r.right, y0: r.top + h, y1: r.bottom - h}; });
+    const malos = c.filter(a => a.x0 < L.left - 8 * k || a.x1 > L.right + 8 * k || a.y0 < L.top - 4
+        || a.y1 > L.bottom + 4).map(a => 'corte: ' + a.t);
+    for (const [a, b] of c.flatMap((a, i) => c.slice(i + 1).map(b => [a, b])))
+        if (a.x0 < b.x1 - 1 && b.x0 < a.x1 - 1 && a.y0 < b.y1 && b.y0 < a.y1) malos.push(a.t + ' | ' + b.t);
+    return malos; })"""
+
+
 def test_textos_sin_cortes_ni_solapes(ventana):
     """En cada figura, ningún texto se sale del lienzo ni pisa a otro."""
-    codigo = """(n => { const s = Kriteria.figuras[n].svg(), L = s.getBoundingClientRect(), k = L.width / 928;
-        const c = [...s.querySelectorAll('text')].filter(t => t.textContent.trim()).map(t => {
-            const r = t.getBoundingClientRect(), h = r.height * 0.2;
-            return {t: t.textContent, x0: r.left, x1: r.right, y0: r.top + h, y1: r.bottom - h}; });
-        const malos = c.filter(a => a.x0 < L.left - 8 * k || a.x1 > L.right + 8 * k || a.y0 < L.top - 4
-            || a.y1 > L.bottom + 4).map(a => 'corte: ' + a.t);
-        for (const [a, b] of c.flatMap((a, i) => c.slice(i + 1).map(b => [a, b])))
-            if (a.x0 < b.x1 - 1 && b.x0 < a.x1 - 1 && a.y0 < b.y1 && b.y0 < a.y1) malos.push(a.t + ' | ' + b.t);
-        return malos; })"""
+    codigo = SOLAPES
     for proyecto in (None, RUTA):
         v = ventana
         if proyecto:
             v = abrir_ventana(Analisis(cargar_proyecto(proyecto)))
             assert "notas" in v.disponibles
         for figura in ("ranking", "contribuciones", "pesos", "matriz", "perfil", "sensibilidad",
-                       "comparada", "sintesis", "consistencia", "dinamica", "montecarlo", "smaa", "sobol") + (("notas",) if proyecto else ()):
+                       "comparada", "sintesis", "consistencia", "dinamica", "montecarlo", "smaa", "sobol",
+                       "flujo", "anillos", "ventajas", "paralelas") + (("notas",) if proyecto else ()):
             v.mostrar(figura)
             pausa(400)
             assert js(v, f"{codigo}('{figura}')") == [], (proyecto, figura)
@@ -226,5 +232,132 @@ def test_menu_de_ejemplos():
             accion.trigger()
             pausa(2000)
             assert v.modelo.datos["nombre"].startswith(nombre) and v.modelo.ruta is None
+    finally:
+        cerrar(v)
+
+
+def test_relaciones_cuadran_con_la_referencia():
+    """Flujo, anillos, ventajas cruzadas y paralelas reproducen las prioridades del caso de referencia."""
+    v = abrir_ventana(Analisis(cargar_proyecto(RUTA)))
+    try:
+        assert {"flujo", "anillos", "ventajas", "paralelas"} <= set(v.disponibles)
+        v.acciones["ir_relaciones"].trigger()
+        pausa(400)
+        assert js(v, "document.documentElement.dataset.vista") == "flujo"
+        # En el flujo, lo que llega a cada alternativa es su prioridad (17,71 / 36,88 / 45,40 %).
+        v.mostrar("flujo")
+        pausa(400)
+        llegadas = js(v, """[...document.querySelectorAll('#fig-flujo path.banda')].map(p => p.__data__)
+            .filter(b => b.tipo === 'aporte').reduce((m, b) => (m[b.a.a.codigo] = (m[b.a.a.codigo] || 0) + b.valor, m), {})""")
+        assert sorted(round(x * 100, 2) for x in llegadas.values()) == [17.71, 36.88, 45.40]
+        assert "45,4\xa0%" in js(v, "Kriteria.figuras.flujo.svg().querySelector('.titulo').textContent")
+        # Con la síntesis distributiva, cada hoja recibe del objetivo exactamente su peso.
+        pesos = js(v, """(() => { const d = [...document.querySelectorAll('#fig-flujo path.banda')].map(p => p.__data__)
+            .filter(b => b.tipo === 'arbol'); return d.map(b => [b.valor, b.a.pesoBase]) })()""")
+        assert pesos and all(abs(a - b) < 1e-9 for a, b in pesos)
+        assert sum(a for a, _ in pesos) == pytest.approx(1)
+
+        # Ventajas cruzadas: la ida menos la vuelta es la diferencia de prioridad.
+        v.mostrar("ventajas")
+        pausa(400)
+        cuerdas = js(v, "[...document.querySelectorAll('#fig-ventajas path.cuerda')].length")
+        # En la referencia cada alternativa iguala o supera en todo a las que tiene detrás: una banda por par.
+        assert cuerdas == 3
+        assert js(v, "Kriteria.figuras.ventajas.svg().querySelector('.titulo').textContent").startswith("Ninguna alternativa")
+        tabla = js(v, "Kriteria.figuras.ventajas.tabla(Kriteria.datos())")
+        filas = {f[0]: [x for x in f[1:]] for f in tabla["filas"]}
+        assert len(filas) == 3
+        numero = lambda t: float(t.replace("\xa0%", "").replace(",", ".")) / 100  # noqa: E731
+        prioridad = {a["nombre"]: a["prioridad"] for a in js(v, "Kriteria.datos().alternativas")}
+        nombres = list(filas)
+        for i, a in enumerate(nombres):
+            for j, b in enumerate(nombres):
+                if i < j:
+                    neto = numero(filas[a][j]) - numero(filas[b][i])
+                    assert neto == pytest.approx(prioridad[a] - prioridad[b], abs=2e-4)
+
+        # Anillos: pulsar un criterio lo amplía y pulsar el centro vuelve.
+        v.mostrar("anillos")
+        pausa(400)
+        titulo = "Kriteria.figuras.anillos.svg().querySelector('.titulo').textContent"
+        inicial = js(v, titulo)
+        js(v, """(() => { const s = [...document.querySelectorAll('#fig-anillos g.fila')]
+            .find(g => g.__data__ && g.__data__.n && !g.__data__.alt); s.dispatchEvent(new MouseEvent('click')); return 1 })()""")
+        pausa(200)
+        ampliado = js(v, titulo)
+        assert ampliado != inicial and "del resultado" in ampliado
+        js(v, "(document.querySelector('#fig-anillos circle.centro').parentNode.dispatchEvent(new MouseEvent('click')), 1)")
+        pausa(200)
+        assert js(v, titulo) == inicial
+
+        # Paralelas: un eje por criterio y uno más para la prioridad global.
+        v.mostrar("paralelas")
+        pausa(400)
+        ejes = js(v, "document.querySelectorAll('#fig-paralelas line.eje-paralelo').length")
+        hojas = js(v, "Kriteria.datos().hojas.length")
+        assert ejes == hojas + 1
+        assert v.pagina.errores == []
+    finally:
+        cerrar(v)
+
+
+def proyecto_con_subcriterios(destino):
+    """El ejemplo de 1492 con dos niveles más bajo «riq» y «seg»: hojas a profundidades distintas."""
+    import copy
+    datos = json.loads((RAIZ / "kriteria" / "ejemplos" / "ejemplo_01.json").read_text(encoding="utf-8"))
+    riq, seg = datos["raiz"]["hijos"][:2]
+
+    def hijo(id_, nombre, ratings):
+        h = copy.deepcopy(riq)
+        h.update(id=id_, codigo=id_.upper(), nombre=nombre, hijos=[], justificaciones={})
+        h["pesos"] = {"metodo": "pares", "juicios": {}, "directos": {}}
+        h["valoracion"]["ratings"] = ratings
+        return h
+
+    riq["hijos"] = [hijo("esp", "Especias", {"alt0": "n4", "alt1": "n2", "alt2": "n1", "alt3": "n1"}),
+                    hijo("oro", "Oro y plata", {"alt0": "n4", "alt1": "n3", "alt2": "n2", "alt3": "n3"})]
+    riq["pesos"]["juicios"] = {"esp": {"oro": 2}}
+    naval = hijo("nav", "Riesgo naval", {})
+    naval["hijos"] = [hijo("tor", "Tormentas", {"alt0": "n1", "alt1": "n2", "alt2": "n3", "alt3": "n4"}),
+                      hijo("mot", "Motín", {"alt0": "n1", "alt1": "n1", "alt2": "n3", "alt3": "n3"})]
+    naval["pesos"]["juicios"] = {"tor": {"mot": 3}}
+    seg["hijos"] = [naval, hijo("pol", "Riesgo político", {"alt0": "n2", "alt1": "n3", "alt2": "n2", "alt3": "n1"})]
+    seg["pesos"]["juicios"] = {"nav": {"pol": 1}}
+    ruta = destino / "subcriterios.json"
+    ruta.write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
+    return ruta
+
+
+def test_relaciones_con_subcriterios(tmp_path):
+    """Con varios niveles, cada padre suma lo de sus hijos y las hojas cortas llegan a la última columna."""
+    v = abrir_ventana(Analisis(cargar_proyecto(proyecto_con_subcriterios(tmp_path))))
+    try:
+        v.mostrar("flujo")
+        pausa(400)
+        r = js(v, """(() => { const b = [...document.querySelectorAll('#fig-flujo path.banda')].map(p => p.__data__);
+            const sale = new Map(), entra = new Map();
+            for (const x of b) { sale.set(x.de.id, (sale.get(x.de.id) || 0) + x.valor);
+                if (x.tipo === 'arbol') entra.set(x.a.id, x.valor); }
+            return { cuadra: [...entra].every(([id, v]) => !sale.has(id) || Math.abs(sale.get(id) - v) < 1e-12),
+                     objetivo: sale.get('objetivo'),
+                     prioridades: Kriteria.datos().alternativas.map(a => a.prioridad),
+                     llegadas: Kriteria.datos().alternativas.map(a => b.filter(x => x.tipo === 'aporte' && x.a.a.id === a.id)
+                        .reduce((s, x) => s + x.valor, 0)) }; })()""")
+        assert r["cuadra"] and r["objetivo"] == pytest.approx(1)
+        assert r["llegadas"] == pytest.approx(r["prioridades"])
+        # Toda hoja que no está en el tercer nivel (el de «Tormentas» y «Motín») se prolonga hasta él:
+        # esp, oro y pol (nivel 2) y por, cos, fe, med y cor (nivel 1).
+        prolongadas = js(v, "document.querySelectorAll('#fig-flujo rect.banda').length")
+        assert prolongadas == 8
+        for figura in ("flujo", "anillos", "ventajas", "paralelas"):
+            v.mostrar(figura)
+            pausa(300)
+            assert js(v, f"Kriteria.figuras.{figura}.svg().querySelectorAll('text').length") > 5
+            assert js(v, f"{SOLAPES}('{figura}')") == [], figura
+        v.mostrar("anillos")
+        pausa(300)
+        rotulos = js(v, "[...Kriteria.figuras.anillos.svg().querySelectorAll('text')].map(t => t.textContent)")
+        assert any("Especias" in t or "ESP" in t for t in rotulos)
+        assert v.pagina.errores == []
     finally:
         cerrar(v)

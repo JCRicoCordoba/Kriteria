@@ -31,6 +31,7 @@ consistencia de los juicios y muestra con figuras **quién gana, por qué y con 
 - ⚖️ **Comparaciones por pares** con deslizador de 1 a 9, selector verbal o valor escrito, y sugerencias para mejorar la consistencia.
 - 📊 **Resultados al instante**: las figuras se actualizan mientras se edita.
 - 🔍 **Sensibilidad a fondo**: peso crítico, nota crítica, SMAA, Sobol y Monte Carlo.
+- 🔗 **Relaciones**: flujo de los pesos (Sankey), anillos, ventajas cruzadas y coordenadas paralelas.
 - 🖼️ **Figuras para publicar** en SVG, PNG 2x/3x o PDF vectorial, con tema claro u oscuro.
 - 📁 **Excel y CSV**: importa alternativas y valores, y exporta todas las tablas.
 
@@ -41,6 +42,7 @@ consistencia de los juicios y muestra con figuras **quién gana, por qué y con 
 - [Caso de ejemplo: la empresa de 1492](#caso-de-ejemplo-la-empresa-de-1492)
 - [Galería de figuras](#galería-de-figuras)
 - [Análisis de sensibilidad](#análisis-de-sensibilidad)
+- [Relaciones entre criterios y alternativas](#relaciones-entre-criterios-y-alternativas)
 - [Qué se puede modelar](#qué-se-puede-modelar)
 - [Cómo calcula](#cómo-calcula)
 - [Pruebas](#pruebas)
@@ -110,7 +112,8 @@ El último comando añade Kriteria al menú de aplicaciones.
 3. **Compara o valora**: pesos por pares o directos, y alternativas por pares, con una escala de niveles o con valores directos.
 4. **Pestaña Resultados**: ranking, aportes de cada criterio, pesos, consistencia y síntesis.
 5. **Pestaña Sensibilidad**: comprueba si la decisión aguanta cambios en los pesos y en las notas.
-6. **Exporta** las figuras (SVG, PNG o PDF) y las tablas (Excel) desde el menú **Exportar**.
+6. **Pestaña Relaciones**: explica de dónde sale el resultado, criterio a criterio y alternativa a alternativa.
+7. **Exporta** las figuras (SVG, PNG o PDF) y las tablas (Excel) desde el menú **Exportar**.
    Allí eliges el margen (normal, pequeño o ninguno, ajustado a lo dibujado) y si se añade debajo
    la leyenda de los nombres cortos.
 
@@ -221,6 +224,8 @@ el significado de los nombres cortos.
 - **Perfil**: valoración de cada alternativa en cada criterio.
 - **Dinámica, Por criterio, Todos los criterios, Valoraciones, SMAA, Sobol y Monte Carlo**: ver
   [Análisis de sensibilidad](#análisis-de-sensibilidad).
+- **Flujo, Anillos, Ventajas cruzadas y Coordenadas paralelas**: ver
+  [Relaciones entre criterios y alternativas](#relaciones-entre-criterios-y-alternativas).
 
 La casilla **Tabla** muestra los valores de cualquier figura.
 
@@ -255,6 +260,30 @@ Kriteria no se queda en mover los pesos: responde a cuatro preguntas.
 | Monte Carlo | SMAA | Sobol |
 |:---:|:---:|:---:|
 | ![Monte Carlo](docs/ejemplo_01/k-montecarlo@2x.png) | ![SMAA](docs/ejemplo_01/l-smaa@2x.png) | ![Sobol](docs/ejemplo_01/m-sobol@2x.png) |
+
+---
+
+## Relaciones entre criterios y alternativas
+
+La pestaña **Relaciones** (Ctrl+4) cierra el análisis: muestra cómo se reparte el peso de cada criterio
+entre las alternativas y dónde se compensan unas con otras. Todas usan **peso × valoración**, el aporte
+de cada criterio a cada alternativa, y siguen la síntesis elegida y el peso que se esté explorando.
+
+- **Flujo** (diagrama de Sankey): del objetivo a los criterios, de ellos a los subcriterios y de las hojas a
+  las alternativas. El grosor de cada banda es lo que aporta; lo que llega a cada alternativa es su prioridad.
+- **Anillos** (sunburst): la jerarquía en anillos y, fuera, el reparto de cada criterio entre las alternativas.
+  Al pulsar un criterio se amplía; al pulsar el centro se vuelve.
+- **Ventajas cruzadas** (cuerdas dirigidas): lo que cada alternativa saca a cada otra en los criterios en que es
+  mejor. La ida menos la vuelta es la diferencia de prioridad, así que se ve si una ganadora lo es por goleada
+  o compensando desventajas, y si alguna alternativa queda dominada en todos los criterios.
+- **Coordenadas paralelas**: un eje por criterio, de más a menos peso y con grosor según el peso, y al final la
+  prioridad global. Cada cruce de líneas es una compensación entre criterios.
+
+| Flujo | Anillos |
+|:---:|:---:|
+| ![Flujo](docs/ejemplo_01/n-flujo@2x.png) | ![Anillos](docs/ejemplo_01/o-anillos@2x.png) |
+| **Ventajas cruzadas** | **Coordenadas paralelas** |
+| ![Ventajas cruzadas](docs/ejemplo_01/p-ventajas-cruzadas@2x.png) | ![Coordenadas paralelas](docs/ejemplo_01/q-coordenadas-paralelas@2x.png) |
 
 ---
 
