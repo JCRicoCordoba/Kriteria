@@ -43,6 +43,8 @@ window.Kriteria = (() => {
   const colorAlternativa = (i) => `var(--alt-${i % 8})`;
 
   const oscuro = () => document.documentElement.dataset.theme === "dark";
+  // Valor de una variable de color del tema, para calcular la tinta que va encima.
+  const tono = (variable) => getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
 
   // Blanco o casi negro, el que más contraste tenga con el relleno.
   function tintaSobre(fondo) {
@@ -177,7 +179,7 @@ window.Kriteria = (() => {
       });
   }
 
-  return { ANCHO, DURACION, es, fmt, colorCriterio, colorAlternativa, anchoTexto, oscuro, tintaSobre,
+  return { ANCHO, DURACION, es, fmt, colorCriterio, colorAlternativa, anchoTexto, oscuro, tono, tintaSobre,
            rotulo, recortar, corto, separar, disponerLeyenda,
            t, fijarTextos, sinTraducir, idioma: () => idioma, explorado, estado: { matriz: null },
            crearSvg, titular, tooltip, conTooltip, figuras: {} };

@@ -8,7 +8,15 @@ Kriteria.figuras.sensibilidad = (() => {
   const y = d3.scaleLinear().range([ALTO - M.abajo, M.arriba]);
   let svg, ejeY, capas, peso, cursor, datos, alCambiarPeso = () => {};
 
-  function crear() {
+  // El margen derecho deja sitio al rótulo más largo del final de las líneas.
+  function margenDerecho(d) {
+    const largo = d3.max(d.alternativas, (a) => K.anchoTexto(`${K.rotulo(a)}  ${K.fmt.pct(1)}`)) ?? 0;
+    return Math.round(Math.min(340, Math.max(120, 22 + largo + 8)));
+  }
+
+  function crear(d) {
+    M.derecha = margenDerecho(d);
+    x.range([M.izquierda, K.ANCHO - M.derecha]);
     svg = K.crearSvg("#fig-sensibilidad", ALTO, "Sensibilidad de las prioridades al peso de un criterio");
     ejeY = svg.append("g").attr("class", "eje").attr("transform", `translate(${M.izquierda},0)`);
     svg.append("g").attr("class", "eje").attr("transform", `translate(0,${ALTO - M.abajo})`)
@@ -69,7 +77,7 @@ Kriteria.figuras.sensibilidad = (() => {
   }
 
   function actualizar(d, { duracion = K.DURACION, soloPeso = false } = {}) {
-    if (!svg) { crear(); soloPeso = false; }
+    if (!svg) { crear(d); soloPeso = false; }
     datos = d;
     const criterio = d.explorables.find((c) => c.id === d.criterioActivo);
     moverPeso(d.peso);

@@ -3,7 +3,9 @@
 Kriteria.puestos = (() => {
   const K = Kriteria;
   const PUESTOS = 4; // los siguientes se suman en el último tramo
-  const OPACIDAD = [1, 0.5, 0.3, 0.17];
+  // Tonos y no opacidades: impresos en gris, los puestos siguen distinguiéndose.
+  const TONOS = ["--puesto-1", "--puesto-2", "--puesto-3", "--puesto-4"];
+  const relleno = (k) => `var(${TONOS[k]})`;
   // Casi siempre no es siempre: 99,97 % no se redondea a 100 %.
   const frecuencia = (v) => (v < 1 && v >= 0.9995 ? `> ${K.fmt.pct(0.999)}` : K.fmt.pct(v));
 
@@ -24,8 +26,7 @@ Kriteria.puestos = (() => {
     let lx = 0;
     for (const { k } of tramos(alternativas[0].puestos)) {
       const e = leyenda.append("g").attr("transform", `translate(${lx},0)`);
-      e.append("rect").attr("width", 9).attr("height", 9).attr("rx", 2).style("fill", "var(--barra)")
-        .attr("fill-opacity", OPACIDAD[k]);
+      e.append("rect").attr("width", 9).attr("height", 9).attr("rx", 2).style("fill", relleno(k));
       e.append("text").attr("class", "secundario").attr("x", 13).attr("y", 9).style("font-size", "10px")
         .text(rotulo(k, n));
       lx += 25 + K.anchoTexto(rotulo(k, n), 10);
@@ -36,9 +37,17 @@ Kriteria.puestos = (() => {
     const tramo = barra.selectAll("g").data((i) => tramos(alternativas[i].puestos).filter((t) => t.valor > 0)).join("g")
       .attr("transform", (t) => `translate(${w(t.x0)},0)`);
     tramo.append("rect").attr("height", grosor).attr("width", (t) => Math.max(0.5, w(t.valor) - 1))
-      .style("fill", "var(--barra)").attr("fill-opacity", (t) => OPACIDAD[t.k]);
-    tramo.filter((t) => w(t.valor) >= 54).append("text").attr("class", (t) => `valor${t.k ? "" : " dentro"}`)
-      .attr("x", 6).attr("y", grosor / 2).attr("dy", "0.35em").text((t) => frecuencia(t.valor));
+      .style("fill", (t) => relleno(t.k));
+    // La cifra va dentro de cada tramo en que quepa, con la tinta que más contraste.
+    // Con un decimal si cabe; si no, redondeada; si tampoco, sin cifra (está en el tooltip).
+    const cabe = (texto, t) => w(t.valor) - 1 >= K.anchoTexto(texto, 11, 600) + 10;
+    const cifra = (t) => [frecuencia(t.valor), K.fmt.pct0(t.valor)].find((texto) => cabe(texto, t)) ?? "";
+    const holgado = (t) => cabe(frecuencia(t.valor), t) && w(t.valor) >= 54;
+    tramo.filter((t) => cifra(t)).append("text").attr("class", "valor")
+      .attr("x", (t) => (holgado(t) ? 6 : (w(t.valor) - 1) / 2))
+      .attr("text-anchor", (t) => (holgado(t) ? "start" : "middle"))
+      .attr("y", grosor / 2).attr("dy", "0.35em")
+      .style("fill", (t) => K.tintaSobre(K.tono(TONOS[t.k]))).text(cifra);
     return barra;
   }
 

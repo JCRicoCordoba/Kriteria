@@ -6,13 +6,13 @@ from pathlib import Path
 
 from kriteria.i18n import Traductor, textos
 from kriteria.ui.biblioteca import INCORPORADAS
-from kriteria.ui.exportacion import FORMATOS
+from kriteria.ui.exportacion import FORMATOS, MARGENES
 
 PAQUETE = Path(__file__).resolve().parent.parent / "kriteria"
 
 
 def claves() -> set[str]:
-    encontradas = {f"Figura a {f[0]}…" for f in FORMATOS.values()}
+    encontradas = {f"Figura a {f[0]}…" for f in FORMATOS.values()} | set(MARGENES.values())
     for nombre, niveles in INCORPORADAS:
         encontradas |= {nombre, *(n for n, _ in niveles)}
     for ruta in PAQUETE.rglob("*.py"):

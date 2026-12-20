@@ -59,12 +59,12 @@ def _valoracion() -> dict:
 
 
 def _nodo(id_: str, nombre: str = "", codigo: str = "") -> dict:
-    return {"id": id_, "codigo": codigo, "nombre": nombre, "descripcion": "", "hijos": [],
+    return {"id": id_, "codigo": codigo, "nombre": nombre, "corto": "", "descripcion": "", "hijos": [],
             "pesos": _comparacion(), "valoracion": _valoracion(), "justificaciones": {}}
 
 
 def _alternativa(id_: str, nombre: str = "", codigo: str = "") -> dict:
-    return {"id": id_, "codigo": codigo, "nombre": nombre, "descripcion": "", "detalle": "",
+    return {"id": id_, "codigo": codigo, "nombre": nombre, "corto": "", "descripcion": "", "detalle": "",
             "activa": True}
 
 
@@ -501,7 +501,7 @@ class Modelo:
 
     @operacion
     def editar_criterio(self, id_: str, campo: str, valor: str) -> None:
-        self._texto_en(self.nodo(id_), campo, valor, ("nombre", "codigo", "descripcion"))
+        self._texto_en(self.nodo(id_), campo, valor, ("nombre", "codigo", "corto", "descripcion"))
 
     def _olvidar_hijo(self, padre: dict, id_: str) -> None:
         _quitar_de_juicios(padre["pesos"]["juicios"], id_)
@@ -578,7 +578,7 @@ class Modelo:
     @operacion
     def editar_alternativa(self, id_: str, campo: str, valor: str) -> None:
         self._texto_en(self.alternativa(id_), campo, valor,
-                       ("nombre", "codigo", "descripcion", "detalle"))
+                       ("nombre", "codigo", "corto", "descripcion", "detalle"))
 
     @operacion
     def activar_alternativa(self, id_: str, activa: bool) -> None:

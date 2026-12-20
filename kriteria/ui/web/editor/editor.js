@@ -43,11 +43,11 @@
   }
 
   // --- Campos ------------------------------------------------------------------------
-  function campoTexto(etiqueta, valor, orden, args, { largo = false, id = null, ayuda = null, clase = "" } = {}) {
+  function campoTexto(etiqueta, valor, orden, args, { largo = false, id = null, ayuda = null, clase = "", titulo = null } = {}) {
     const clave = `${orden}:${args.join(":")}`;
-    const props = { id, key: clave, value: valor, placeholder: ayuda, rows: largo ? 3 : null,
+    const props = { id, key: clave, value: valor ?? "", placeholder: ayuda, rows: largo ? 3 : null,
       type: largo ? null : "text", oninput: (e) => op(orden, [...args, e.target.value], clave) };
-    return h("label", { class: `campo ${clase}`, key: `c${clave}` }, h("span", null, etiqueta), h(largo ? "textarea" : "input", props));
+    return h("label", { class: `campo ${clase}`, key: `c${clave}`, title: titulo }, h("span", null, etiqueta), h(largo ? "textarea" : "input", props));
   }
 
   function campoNumero(valor, guardar, props = {}) {
@@ -194,6 +194,8 @@
         campoTexto(padre ? K.t("Nombre del criterio") : K.t("Objetivo de la decisión"), nodo.nombre, "editar_criterio", [nodo.id, "nombre"],
           { id: "campo-nombre", clase: "ancho", ayuda: padre ? K.t("Por ejemplo, Viabilidad social") : K.t("¿Qué hay que decidir?") }),
         padre && campoTexto(K.t("Código"), nodo.codigo, "editar_criterio", [nodo.id, "codigo"], { ayuda: "VS" }),
+        padre && campoTexto(K.t("Nombre corto en las figuras"), nodo.corto, "editar_criterio", [nodo.id, "corto"],
+          { ayuda: K.t("Opcional"), titulo: K.t("Si lo escribes, las figuras lo usan en lugar del nombre y del código; las tablas siguen con el nombre completo") }),
         padre && h("label", { class: "campo" }, h("span", null, K.t("Depende de")), selectorPadre(nodo, padre))),
       campoTexto(padre ? K.t("Definición") : K.t("Descripción"), nodo.descripcion, "editar_criterio", [nodo.id, "descripcion"], { largo: true }),
       h("div", { class: "acciones" }, boton(padre ? K.t("Añadir subcriterio") : K.t("Añadir criterio"), () => nuevoCriterio(nodo.id)),
@@ -361,6 +363,8 @@
               onchange: (e) => op("activar_alternativa", [a.id, e.target.checked]) })),
           campoTexto(K.t("Código"), a.codigo, "editar_alternativa", [a.id, "codigo"], { ayuda: K.t("Alt. {n}", { n: i }) }),
           campoTexto(K.t("Nombre"), a.nombre, "editar_alternativa", [a.id, "nombre"], { id: `alt-${a.id}`, clase: "ancho" }),
+          campoTexto(K.t("Nombre corto en las figuras"), a.corto, "editar_alternativa", [a.id, "corto"],
+            { ayuda: K.t("Opcional"), titulo: K.t("Si lo escribes, las figuras lo usan en lugar del nombre y del código; las tablas siguen con el nombre completo") }),
           h("div", { class: "acciones fin" }, boton("↑", () => op("desplazar_alternativa", [a.id, -1]), "plano", K.t("Subir")),
             boton("↓", () => op("desplazar_alternativa", [a.id, 1]), "plano", K.t("Bajar")),
             boton("✕", () => borrar("eliminar_alternativa", [a.id], K.t("«{nombre}» eliminada", { nombre: nombreDe(a) })), "plano peligro", K.t("Eliminar")))),

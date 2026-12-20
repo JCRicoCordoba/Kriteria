@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import json
 import re
 from collections.abc import Callable
 from pathlib import Path
@@ -21,6 +22,13 @@ FORMATOS = {
     "pdf": ("PDF", "", ".pdf", 0),
 }
 
+# margen: (etiqueta). normal deja el lienzo entero; los otros se ajustan a lo dibujado.
+MARGENES = {
+    "normal": "Normal",
+    "pequeno": "Pequeño (4 px)",
+    "ninguno": "Sin margen",
+}
+
 AlTerminar = Callable[[str], None]  # recibe el error, o "" si todo fue bien
 
 
@@ -32,11 +40,13 @@ class Exportador(QObject):
         self._siguiente = 0
         puente.exportacion.connect(self._recibir)
 
-    def exportar(self, formato: str, ruta: Path, al_terminar: AlTerminar) -> None:
+    def exportar(self, formato: str, ruta: Path, al_terminar: AlTerminar,
+                 margen: str = "normal", leyenda: bool = False) -> None:
         escala = FORMATOS[formato][3]
+        opciones = json.dumps({"margen": margen if margen in MARGENES else "normal", "leyenda": bool(leyenda)})
         self._siguiente += 1
         self._pendientes[self._siguiente] = (formato, Path(ruta), al_terminar)
-        self._pagina.runJavaScript(f"void Kriteria.exportar({self._siguiente}, {escala})")
+        self._pagina.runJavaScript(f"void Kriteria.exportar({self._siguiente}, {escala}, {opciones})")
 
     def _recibir(self, id_: int, contenido: str, error: str) -> None:
         pendiente = self._pendientes.pop(id_, None)

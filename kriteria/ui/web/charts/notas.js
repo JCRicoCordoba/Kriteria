@@ -2,7 +2,8 @@
 // Sensibilidad de las valoraciones: nota actual frente a nota crítica.
 Kriteria.figuras.notas = (() => {
   const K = Kriteria;
-  const COLUMNAS = 3, PASO = 32, RADIO = 6, RESULTADO = 76, SEPARACION = 22;
+  const COLUMNAS = 3, PASO = 32, RADIO = 6, SEPARACION = 22;
+  const RESULTADO = { minimo: 60, maximo: 0.42, hueco: 8 }; // maximo: parte del panel
   const CABECERA = 44, PIE = 26;
   let svg, contenido, arriba;
 
@@ -10,12 +11,20 @@ Kriteria.figuras.notas = (() => {
   const puntos = (v) => K.t("{n} puntos", { n: num(Math.abs(v) * 100) });
 
   // rango: [peor, mejor]; con «menos es mejor», el peor es el número mayor.
-  function resultado(c, gana, [peor, mejor]) {
-    if (c.entera === null) return gana ? K.t("gana siempre") : K.t("imposible");
+  function resultado(c, gana, rango) {
+    return partes(c, gana, rango).join(" ");
+  }
+  // [texto] o [verbo, nota]: así el rótulo puede partirse en dos líneas.
+  function partes(c, gana, [peor, mejor]) {
+    if (c.entera === null) return [gana ? K.t("gana siempre") : K.t("imposible")];
     const nota = c.textoEntera ?? num(c.entera);
     const signo = c.textoEntera ? "" : (gana ? mejor > peor : mejor < peor) ? "≤ " : "≥ ";
-    return gana ? K.t("pierde con {nota}", { nota: signo + nota }) : K.t("gana con {nota}", { nota: signo + nota });
+    const hueco = "\u0000";
+    const texto = gana ? K.t("pierde con {nota}", { nota: hueco }) : K.t("gana con {nota}", { nota: hueco });
+    const [antes, despues] = texto.split(hueco);
+    return [antes.trim(), `${signo}${nota}${despues}`.trim()].filter(Boolean);
   }
+  const medir = (texto) => K.anchoTexto(texto, 10, 600);
   const posicion = (v, [peor, mejor]) => (mejor === peor ? 1 : (v - peor) / (mejor - peor));
 
   function actualizar(d) {
@@ -43,7 +52,15 @@ Kriteria.figuras.notas = (() => {
     const izquierda = 16 + d3.max(criterios, (j) => K.anchoTexto(K.recortar(d.hojas[j].nombre, 200)));
     const columnas = Math.min(COLUMNAS, orden.length);
     const ancho = (K.ANCHO - izquierda - SEPARACION * (columnas - 1)) / columnas;
-    const x = d3.scaleLinear([0, 1], [RADIO + 2, ancho - RESULTADO - RADIO - 2]);
+    // La columna de resultado mide lo que el rótulo más largo; si no cabe, se parte en dos líneas.
+    const rotulos = orden.flatMap((a) => criterios.filter((j) => a.criterios[j])
+      .map((j) => partes(a.criterios[j], a.id === ganadora, rangos[j])));
+    const tope = Math.round(ancho * RESULTADO.maximo);
+    const enUna = d3.max(rotulos, (p) => medir(p.join(" "))) ?? 0;
+    const partida = enUna > tope;
+    const columna = Math.min(tope, Math.max(RESULTADO.minimo,
+      partida ? d3.max(rotulos, (p) => d3.max(p, medir)) : enUna)) + RESULTADO.hueco;
+    const x = d3.scaleLinear([0, 1], [RADIO + 2, ancho - columna - RADIO - 2]);
 
     const panel = contenido.append("g").selectAll("g").data(orden).join("g")
       .attr("transform", (_, k) => `translate(${izquierda + (k % COLUMNAS) * (ancho + SEPARACION)},`
@@ -80,9 +97,15 @@ Kriteria.figuras.notas = (() => {
         .attr("class", "nota-critica").attr("r", RADIO - 1).attr("cx", (c) => x(posicion(c.entera, rangos[c.j])));
       fila.append("circle").attr("class", "punto").attr("r", RADIO).attr("cx", (c) => x(posicion(c.actual, rangos[c.j])))
         .style("fill", color);
-      fila.append("text").attr("x", ancho).attr("dy", "0.35em").attr("text-anchor", "end")
-        .attr("class", (c) => (c.entera === null ? "secundario" : "valor")).style("font-size", "10px")
-        .text((c) => K.recortar(resultado(c, gana, rangos[c.j]), RESULTADO + 6, 10, 600));
+      const rotulo = fila.append("text").attr("x", ancho).attr("text-anchor", "end")
+        .attr("class", (c) => (c.entera === null ? "secundario" : "valor")).style("font-size", "10px");
+      rotulo.each(function (c) {
+        const p = partes(c, gana, rangos[c.j]);
+        const lineas = partida && p.length > 1 && medir(p.join(" ")) > columna - RESULTADO.hueco ? p : [p.join(" ")];
+        d3.select(this).selectAll("tspan").data(lineas).join("tspan").attr("x", ancho)
+          .attr("dy", (_, k) => (k ? "1.1em" : lineas.length > 1 ? "-0.2em" : "0.35em"))
+          .text((linea) => K.recortar(linea, columna - RESULTADO.hueco + 2, 10, 600));
+      });
 
       K.conTooltip(fila, (c) => {
         const datos = [

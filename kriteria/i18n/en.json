@@ -490,5 +490,13 @@
  "{alternativa} en {criterio}": "{alternativa} on {criterio}",
  "La empresa de 1492": "The 1492 enterprise",
  "Evitar el desastre de Annual": "Avoiding the Annual disaster",
- "Ejemplos": "Examples"
+ "Ejemplos": "Examples",
+ "Margen de las figuras": "Figure margin",
+ "Normal": "Normal",
+ "Pequeño (4 px)": "Small (4 px)",
+ "Sin margen": "No margin",
+ "Leyenda de nombres cortos bajo la figura": "Short-name key below the figure",
+ "Nombre corto en las figuras": "Short name in figures",
+ "Opcional": "Optional",
+ "Si lo escribes, las figuras lo usan en lugar del nombre y del código; las tablas siguen con el nombre completo": "If filled in, figures use it instead of the name and code; tables keep the full name"
 }

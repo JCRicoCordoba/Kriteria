@@ -9,6 +9,12 @@
   --eje: #c2c2c2;
   --barra: #46566e;
   --sobre-barra: #ffffff;
+  /* Puestos de Monte Carlo y SMAA, y tramos de Sobol: se distinguen también en gris.
+     Los tres primeros, al menos 3:1 frente al fondo y unos 2:1 entre sí. */
+  --puesto-1: #1f2a3a;
+  --puesto-2: #4a5b75;
+  --puesto-3: #7d8ea8;
+  --puesto-4: #d3dae5;
   --mal: #b3261e;
   --bien: #1b7a3d;
   --aviso: #8a5a00;
@@ -34,6 +40,10 @@
   --eje: #474747;
   --barra: #5f7391;
   --sobre-barra: #ffffff;
+  --puesto-1: #e3e9f2;
+  --puesto-2: #a3b2c8;
+  --puesto-3: #6b7d99;
+  --puesto-4: #3a4658;
   --mal: #f2867e;
   --bien: #6fcf8f;
   --aviso: #e0b050;

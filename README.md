@@ -111,6 +111,11 @@ El último comando añade Kriteria al menú de aplicaciones.
 4. **Pestaña Resultados**: ranking, aportes de cada criterio, pesos, consistencia y síntesis.
 5. **Pestaña Sensibilidad**: comprueba si la decisión aguanta cambios en los pesos y en las notas.
 6. **Exporta** las figuras (SVG, PNG o PDF) y las tablas (Excel) desde el menú **Exportar**.
+   Allí eliges el margen (normal, pequeño o ninguno, ajustado a lo dibujado) y si se añade debajo
+   la leyenda de los nombres cortos.
+
+Cada criterio y alternativa admite un **nombre corto en las figuras** (por ejemplo, «AMB» o «ALTERNATIVA 2»):
+las figuras lo usan en lugar del nombre y del código, y las tablas siguen con el nombre completo.
 
 Atajos de teclado: pulsa **F1**. Deshacer y rehacer no pierden nada, y si la aplicación se cierra de golpe,
 al volver a abrirla ofrece recuperar lo que no se había guardado.
@@ -189,6 +194,9 @@ Para regenerar sus figuras (en `docs/ejemplo_01` y `docs/ejemplo_02`, en SVG y P
 python tools/figuras.py kriteria/ejemplos/ejemplo_01.json docs/ejemplo_01
 python tools/figuras.py kriteria/ejemplos/ejemplo_02.json docs/ejemplo_02
 ```
+
+Con `--margen pequeno` o `--margen ninguno` se recortan al contenido, y con `--leyenda` llevan debajo
+el significado de los nombres cortos.
 
 ---
 

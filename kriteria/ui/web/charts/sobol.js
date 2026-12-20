@@ -48,9 +48,10 @@ Kriteria.figuras.sobol = (() => {
     const g = svg.append("g");
     const leyenda = g.append("g").attr("transform", "translate(0,46)");
     let lx = 0;
-    for (const [texto, opacidad] of [[K.t("Por sí solo"), 1], [K.t("Con sus interacciones"), 0.35]]) {
+    // Dos tonos con contraste entre sí y frente al fondo, también en gris.
+    for (const [texto, tono] of [[K.t("Por sí solo"), "var(--puesto-1)"], [K.t("Con sus interacciones"), "var(--puesto-3)"]]) {
       const e = leyenda.append("g").attr("transform", `translate(${lx},0)`);
-      e.append("rect").attr("width", 9).attr("height", 9).attr("rx", 2).style("fill", "var(--barra)").attr("fill-opacity", opacidad);
+      e.append("rect").attr("width", 9).attr("height", 9).attr("rx", 2).style("fill", tono);
       e.append("text").attr("class", "secundario").attr("x", 13).attr("y", 9).style("font-size", "10px").text(texto);
       lx += 29 + K.anchoTexto(texto, 10);
     }
@@ -61,9 +62,9 @@ Kriteria.figuras.sobol = (() => {
     fila.append("rect").attr("class", "zona").attr("width", K.ANCHO).attr("height", PASO).attr("y", (GROSOR - PASO) / 2);
     fila.append("text").attr("x", izquierda - 10).attr("y", GROSOR / 2).attr("dy", "0.35em").attr("text-anchor", "end")
       .text((i) => nombre(i, 170));
-    for (const [clave, opacidad] of [["total", 0.35], ["primero", 1]]) {
+    for (const [clave, tono] of [["total", "var(--puesto-3)"], ["primero", "var(--puesto-1)"]]) {
       fila.append("rect").attr("x", izquierda).attr("height", GROSOR).attr("width", (i) => Math.max(0.5, x(i[clave])))
-        .style("fill", "var(--barra)").attr("fill-opacity", opacidad);
+        .style("fill", tono);
     }
     fila.append("text").attr("class", "valor").attr("x", (i) => izquierda + x(i.total) + 6).attr("y", GROSOR / 2)
       .attr("dy", "0.35em").text((i) => K.fmt.pct(i.total));

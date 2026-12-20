@@ -340,3 +340,24 @@ def test_la_cartera_de_proyectos_antiguos_se_conserva():
     m = Modelo(datos)
     assert m.datos["cartera"] == [{"id": "p1", "coste": 2}]
     assert normalizar(json.loads(json.dumps(m.datos)))["cartera"] == m.datos["cartera"]
+
+
+def test_nombre_corto_para_las_figuras(tmp_path):
+    """Opcional: los archivos sin él se abren igual y no cambia ningún resultado."""
+    m = cargar_proyecto(RUTA)
+    antes = Analisis(m).a_dict()
+    assert all(a["corto"] == "" for a in antes["alternativas"])
+    m.editar_alternativa("alt2", "corto", "ALTERNATIVA 2")
+    m.editar_criterio("vs", "corto", " VS ")
+    d = Analisis(m).a_dict()
+    alt2 = next(a for a in d["alternativas"] if a["id"] == "alt2")
+    assert alt2["corto"] == "ALTERNATIVA 2" and alt2["nombre"] == m.alternativa("alt2")["nombre"]
+    assert next(c for c in d["criterios"] if c["id"] == "vs")["corto"] == "VS"
+    assert next(c for c in d["explorables"] if c["id"] == "vs")["corto"] == "VS"
+    assert any(e["corto"] == "VS" for x in d["matrices"] for e in x["elementos"])
+    assert [a["prioridad"] for a in d["alternativas"]] == [a["prioridad"] for a in antes["alternativas"]]
+    ruta = tmp_path / "p.json"
+    m.guardar(ruta)
+    assert cargar_proyecto(ruta).alternativa("alt2")["corto"] == "ALTERNATIVA 2"
+    with pytest.raises(ErrorModelo):
+        m.editar_alternativa("alt2", "corto", 3)

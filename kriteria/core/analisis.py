@@ -325,7 +325,7 @@ class Analisis:
 
         def criterio(n: dict, k: int) -> dict:
             return {"id": n["id"], "nombre": n["nombre"], "codigo": n["codigo"] or n["nombre"],
-                    "principal": k, "peso": globales[n["id"]], "pesoBase": globales_base[n["id"]],
+                    "corto": n["corto"].strip(), "principal": k, "peso": globales[n["id"]], "pesoBase": globales_base[n["id"]],
                     "cr": ev.nodos[n["id"]].cr}
 
         # Los aportes van por criterio principal; con un solo nivel coinciden con las hojas.
@@ -346,6 +346,7 @@ class Analisis:
             "explorables": [{"id": c["criterio"], "nombre": self.modelo.nodo(c["criterio"])["nombre"],
                              "codigo": self.modelo.nodo(c["criterio"])["codigo"]
                              or self.modelo.nodo(c["criterio"])["nombre"],
+                             "corto": self.modelo.nodo(c["criterio"])["corto"].strip(),
                              "nivel": self._nivel(c["criterio"]), "pesoBase": c["peso"]}
                             for c in por_criterio],
             "consistencia": None if raiz.cr is None else {
@@ -356,7 +357,7 @@ class Analisis:
             "jerarquia": self._jerarquia(globales_base),
             "alternativas": [
                 {"id": a["id"], "nombre": a["nombre"], "codigo": a["codigo"] or a["nombre"],
-                 "prioridad": float(aportes[i].sum()), "aportes": agrupados[i].tolist(),
+                 "corto": a["corto"].strip(), "prioridad": float(aportes[i].sum()), "aportes": agrupados[i].tolist(),
                  "aportesHojas": aportes[i].tolist(),
                  "distributivo": float(base["distributivo"][i]), "ideal": float(base["ideal"][i]),
                  "rendimiento": float(ideal[i])}
@@ -392,7 +393,7 @@ class Analisis:
             hijos = n["hijos"]
             vector = self._ev.nodos[n["id"]].vector if hijos else []
             return {"id": n["id"], "nombre": n["nombre"], "codigo": n["codigo"] or n["nombre"],
-                    "local": local, "global": globales[n["id"]],
+                    "corto": n["corto"].strip(), "local": local, "global": globales[n["id"]],
                     "hijos": [bajar(h, float(w)) for h, w in zip(hijos, vector)]}
         return bajar(self.modelo.raiz, 1.0)
 
@@ -417,14 +418,16 @@ class Analisis:
         """Todas las matrices por pares, para las figuras de juicios y de consistencia."""
         salida = []
 
-        def anadir(id_: str, tipo: str, nombre: str, e: Evaluacion, elementos: list[dict]) -> None:
+        def anadir(id_: str, tipo: str, nombre: str, e: Evaluacion, elementos: list[dict],
+                   corto: str = "") -> None:
             if e.matriz is None or len(e.ids) < 2:
                 return
             vector = e.vector / e.vector.sum()
             salida.append({
-                "id": id_, "tipo": tipo, "nombre": nombre,
+                "id": id_, "tipo": tipo, "nombre": nombre, "corto": corto.strip(),
                 "elementos": [{"id": x["id"], "nombre": x["nombre"],
-                               "codigo": x.get("codigo") or x["nombre"], "peso": float(w)}
+                               "codigo": x.get("codigo") or x["nombre"],
+                               "corto": x.get("corto", "").strip(), "peso": float(w)}
                               for x, w in zip(elementos, vector)],
                 "valores": e.matriz.tolist(), "textos": e.textos,
                 "lambdaMax": e.lambda_max, "ci": e.ci, "cr": e.cr})
@@ -432,9 +435,9 @@ class Analisis:
         for n in self.modelo.recorrer():
             e = self._ev.nodos[n["id"]]
             if n["hijos"]:
-                anadir(n["id"], "criterios", n["nombre"], e, n["hijos"])
+                anadir(n["id"], "criterios", n["nombre"], e, n["hijos"], n["corto"])
             else:
-                anadir(n["id"], "alternativas", n["nombre"], e, self._ev.alternativas)
+                anadir(n["id"], "alternativas", n["nombre"], e, self._ev.alternativas, n["corto"])
         for esc in self.modelo.datos["escalas"]:
             anadir(esc["id"], "escala", esc["nombre"], self._ev.escalas[esc["id"]], esc["niveles"])
         return salida

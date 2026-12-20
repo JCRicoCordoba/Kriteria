@@ -20,7 +20,7 @@ from kriteria.core.tablas import exportar_excel
 from kriteria.i18n import IDIOMAS, Traductor
 
 from .biblioteca import Biblioteca
-from .exportacion import FORMATOS, Exportador
+from .exportacion import FORMATOS, MARGENES, Exportador
 from .importar import DialogoImportar
 from .puente import Puente
 from .recuperacion import Recuperacion
@@ -62,6 +62,10 @@ class VentanaPrincipal(QMainWindow):
         self._tras_confirmar: Callable[[], None] | None = None
         self._cerrando = False
         self._vista_inicial = vista_inicial
+        self.margen = self._ajuste("figuras/margen", "normal")
+        if self.margen not in MARGENES:
+            self.margen = "normal"
+        self.leyenda = str(self._ajuste("figuras/leyenda", False)).lower() in ("true", "1")
         self.figura = "modelo"
         self.disponibles: list[str] = []
 
@@ -184,6 +188,11 @@ class VentanaPrincipal(QMainWindow):
         self.menu_exportar.addActions([ac["excel"]])
         self.menu_exportar.addSeparator()
         self.menu_exportar.addActions([ac[f"figura_{f}"] for f in FORMATOS])
+        margen = self.menu_exportar.addMenu(t("Margen de las figuras"))
+        for clave, titulo in MARGENES.items():
+            self._opcion(margen, t(titulo), clave == self.margen, lambda c=clave: self.fijar_margen(c))
+        self._opcion(self.menu_exportar, t("Leyenda de nombres cortos bajo la figura"), self.leyenda,
+                     lambda: self.fijar_leyenda(not self.leyenda))
         archivo.addMenu(self.menu_exportar)
         archivo.addSeparator()
         archivo.addAction(ac["salir"])
@@ -539,7 +548,17 @@ class VentanaPrincipal(QMainWindow):
             else:
                 self.statusBar().showMessage(self.t("Figura guardada en {ruta}", ruta=destino), 6000)
 
-        self.exportador.exportar(formato, destino, al_terminar)
+        self.exportador.exportar(formato, destino, al_terminar, self.margen, self.leyenda)
+
+    def fijar_margen(self, margen: str) -> None:
+        self.margen = margen if margen in MARGENES else "normal"
+        self._recordar("figuras/margen", self.margen)
+        self._construir_menus()
+
+    def fijar_leyenda(self, leyenda: bool) -> None:
+        self.leyenda = bool(leyenda)
+        self._recordar("figuras/leyenda", self.leyenda)
+        self._construir_menus()
 
     # --- Ayuda ---
     def _ver_atajos(self) -> None:

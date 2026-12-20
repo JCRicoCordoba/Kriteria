@@ -1,6 +1,7 @@
 """Exporta todas las figuras de un proyecto a SVG y PNG 2x.
 
 Uso: python tools/figuras.py kriteria/ejemplos/ejemplo_01.json docs/ejemplo_01 [--tema oscuro]
+     [--margen normal|pequeno|ninguno] [--leyenda]
 """
 
 import argparse
@@ -14,7 +15,7 @@ from PySide6.QtCore import QEventLoop, QTimer  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from kriteria.core import Analisis, cargar_proyecto  # noqa: E402
-from kriteria.ui.exportacion import FORMATOS  # noqa: E402
+from kriteria.ui.exportacion import FORMATOS, MARGENES  # noqa: E402
 from kriteria.ui.ventana import VentanaPrincipal  # noqa: E402
 
 NOMBRES = {
@@ -45,6 +46,8 @@ def main() -> int:
     opciones.add_argument("proyecto", type=Path)
     opciones.add_argument("destino", type=Path)
     opciones.add_argument("--tema", choices=["claro", "oscuro"], default="claro")
+    opciones.add_argument("--margen", choices=list(MARGENES), default="normal")
+    opciones.add_argument("--leyenda", action="store_true", help="añade el significado de los nombres cortos")
     args = opciones.parse_args()
     args.destino.mkdir(parents=True, exist_ok=True)
 
@@ -69,7 +72,7 @@ def main() -> int:
             _, sufijo, extension, _ = FORMATOS[formato]
             ruta = args.destino / f"{NOMBRES[figura]}{sufijo}{extension}"
             fin = []
-            v.exportador.exportar(formato, ruta, fin.append)
+            v.exportador.exportar(formato, ruta, fin.append, args.margen, args.leyenda)
             for _ in range(100):
                 if fin:
                     break

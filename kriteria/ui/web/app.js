@@ -110,9 +110,43 @@
     }
     dibujarControles();
     if (espera) { $("tabla").hidden = true; return; }
-    K.figuras[vista].actualizar(datos, opciones);
-    if (vista === "sensibilidad") K.figuras.ranking.actualizar(datos, opciones);
+    const fig = paraFiguras(datos);
+    K.figuras[vista].actualizar(fig, opciones);
+    if (vista === "sensibilidad") K.figuras.ranking.actualizar(fig, opciones);
     dibujarTabla();
+  }
+
+  // Las figuras usan el nombre corto donde lo haya; las tablas y el editor, el completo.
+  const enFiguras = new WeakMap();
+  function paraFiguras(d) {
+    if (enFiguras.has(d)) return enFiguras.get(d);
+    const cambiar = (e) => (e?.corto ? { ...e, nombre: e.corto, codigo: e.corto, completo: e.nombre } : e);
+    const arbol = (n) => ({ ...cambiar(n), hijos: n.hijos.map(arbol) });
+    const f = { ...d,
+      alternativas: d.alternativas.map(cambiar), criterios: d.criterios.map(cambiar),
+      hojas: d.hojas.map(cambiar), explorables: d.explorables.map(cambiar),
+      jerarquia: d.jerarquia && arbol(d.jerarquia),
+      matrices: d.matrices.map((m) => ({ ...cambiar(m), codigo: undefined, elementos: m.elementos.map(cambiar) })) };
+    enFiguras.set(d, f);
+    return f;
+  }
+
+  // Claves usadas en la figura y su significado: «VS, viabilidad social; AMB, …».
+  const literal = (texto) => texto.replace(/[.*+?^$()|[\]{}\\]/g, "\\$&");
+  function claves(svg) {
+    const textos = [...svg.querySelectorAll("text")].map((n) => n.textContent).join("\n");
+    const vistas = new Map();
+    const criterios = new Set([...datos.explorables, ...datos.hojas].map((c) => c.id));
+    for (const e of [...datos.alternativas, ...datos.explorables, ...datos.hojas]) {
+      if (!e.corto || e.corto === e.nombre || vistas.has(e.corto)) continue;
+      const exp = new RegExp(`(^|[^\\p{L}\\p{N}])${literal(e.corto)}($|[^\\p{L}\\p{N}])`, "u");
+      if (!exp.test(textos)) continue;
+      let nombre = e.nombre || K.t("(sin nombre)");
+      // «Viabilidad social» pasa a «viabilidad social»; las siglas y los nombres de alternativa, no.
+      if (criterios.has(e.id) && /^\p{Lu}\p{Ll}/u.test(nombre)) nombre = nombre.charAt(0).toLocaleLowerCase(K.idioma()) + nombre.slice(1);
+      vistas.set(e.corto, nombre);
+    }
+    return [...vistas].map(([c, n]) => `${c}, ${n}`).join("; ");
   }
 
   function dibujarTabla() {
@@ -167,8 +201,8 @@
   }
 
   // Los elementos, sus nombres y su orden: si cambian, las figuras se crean de nuevo.
-  const huella = (d) => JSON.stringify([K.idioma(), d.alternativas.map((a) => [a.id, a.nombre, a.codigo]),
-    d.criterios.map((c) => [c.id, c.nombre, c.codigo]), d.hojas.map((c) => [c.id, c.nombre]),
+  const huella = (d) => JSON.stringify([K.idioma(), d.alternativas.map((a) => [a.id, a.nombre, a.codigo, a.corto]),
+    d.criterios.map((c) => [c.id, c.nombre, c.codigo, c.corto]), d.hojas.map((c) => [c.id, c.nombre, c.corto]),
     d.notas?.rangos.map(Boolean), d.notas?.ganadora]);
 
   function recibir(texto) {
@@ -196,10 +230,46 @@
     "stroke-linejoin", "stroke-dasharray", "paint-order", "opacity", "font-family", "font-size",
     "font-weight", "font-variant-numeric", "text-anchor"];
 
-  const MARGEN = 16;
+  // normal: el lienzo entero y un margen; pequeño y ninguno: ajustado a lo dibujado.
+  const MARGENES = { normal: 16, pequeno: 4, ninguno: 0 };
+  const LINEA_CLAVES = 14;
+
+  // Caja de lo que se ve, en coordenadas del SVG, sin el fondo ni lo que no se exporta.
+  function cajaDibujada(svg) {
+    const inversa = svg.getScreenCTM().inverse();
+    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const n of svg.querySelectorAll("text, rect, circle, ellipse, line, path, polygon, polyline")) {
+      if (n.matches(".fondo") || n.closest(".no-exportar, .zona")) continue;
+      if (n.matches("text") && !n.textContent.trim()) continue;
+      const estilo = getComputedStyle(n);
+      if (estilo.visibility === "hidden" || estilo.display === "none") continue;
+      const r = n.getBoundingClientRect();
+      if (!r.width && !r.height) continue;
+      const grueso = n.matches("text") ? 0 : (parseFloat(estilo.strokeWidth) || 0) / 2;
+      for (const [px, py] of [[r.left, r.top], [r.right, r.bottom]]) {
+        const p = new DOMPoint(px, py).matrixTransform(inversa);
+        x0 = Math.min(x0, p.x - grueso); y0 = Math.min(y0, p.y - grueso);
+        x1 = Math.max(x1, p.x + grueso); y1 = Math.max(y1, p.y + grueso);
+      }
+    }
+    if (!Number.isFinite(x0)) return null;
+    return { x: Math.floor(x0), y: Math.floor(y0), width: Math.ceil(x1) - Math.floor(x0), height: Math.ceil(y1) - Math.floor(y0) };
+  }
+
+  // Parte el texto de las claves en líneas que caben en el ancho.
+  function lineasDeClaves(texto, ancho) {
+    const lineas = [];
+    let actual = "";
+    for (const palabra of texto.split(" ")) {
+      const prueba = actual ? `${actual} ${palabra}` : palabra;
+      if (actual && K.anchoTexto(prueba, 10.5) > ancho) { lineas.push(actual); actual = palabra; } else actual = prueba;
+    }
+    if (actual) lineas.push(actual);
+    return lineas;
+  }
 
   // Copia autónoma del SVG: los estilos calculados pasan a ser atributos.
-  function serializar(svg) {
+  function serializar(svg, { margen = "normal", leyenda = false } = {}) {
     const copia = svg.cloneNode(true);
     const originales = [svg, ...svg.querySelectorAll("*")];
     const copias = [copia, ...copia.querySelectorAll("*")];
@@ -218,9 +288,34 @@
     });
     copia.querySelectorAll(".no-exportar, .zona").forEach((n) => n.remove());
     copia.querySelectorAll("[class]").forEach((n) => n.removeAttribute("class"));
-    // Margen alrededor de la figura, también cubierto por el fondo.
+
     const { width, height } = svg.viewBox.baseVal;
-    const caja = { x: -MARGEN, y: -MARGEN, width: width + 2 * MARGEN, height: height + 2 * MARGEN };
+    const espacio = MARGENES[margen] ?? MARGENES.normal;
+    const dibujo = (margen !== "normal" && cajaDibujada(svg)) || { x: 0, y: 0, width, height };
+
+    // Debajo, si se pide, el significado de los nombres cortos.
+    const texto = leyenda ? claves(svg) : "";
+    if (texto) {
+      const muestra = getComputedStyle(svg.querySelector(".subtitulo"));
+      const lineas = lineasDeClaves(texto, Math.max(dibujo.width, 300));
+      const bloque = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      for (const [atributo, valor] of [["fill", muestra.fill], ["font-family", muestra.fontFamily.replaceAll('"', "'")],
+        ["font-size", "10.5px"], ["font-weight", "400"], ["text-anchor", "start"]]) bloque.setAttribute(atributo, valor);
+      const arriba = dibujo.y + dibujo.height + 10;
+      lineas.forEach((linea, k) => {
+        const tspan = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        tspan.setAttribute("x", dibujo.x);
+        tspan.setAttribute("y", arriba + 10 + k * LINEA_CLAVES);
+        tspan.textContent = linea;
+        bloque.append(tspan);
+      });
+      copia.append(bloque);
+      dibujo.height += 10 + lineas.length * LINEA_CLAVES;
+    }
+
+    // Margen alrededor de la figura, también cubierto por el fondo.
+    const caja = { x: dibujo.x - espacio, y: dibujo.y - espacio,
+                   width: dibujo.width + 2 * espacio, height: dibujo.height + 2 * espacio };
     copia.setAttribute("viewBox", Object.values(caja).join(" "));
     copia.setAttribute("width", caja.width);
     copia.setAttribute("height", caja.height);
@@ -240,12 +335,12 @@
     return lienzo.toDataURL("image/png");
   }
 
-  async function exportar(id, escala) {
+  async function exportar(id, escala, opciones = {}) {
     try {
       dibujar({ duracion: 0 });
       while (datos[vista] === null) await new Promise((r) => setTimeout(r, 30));
       await new Promise((r) => setTimeout(r, 80)); // las transiciones de 0 ms acaban en otro fotograma
-      const texto = serializar(K.figuras[vista].svg());
+      const texto = serializar(K.figuras[vista].svg(), opciones);
       puente.entregarExportacion(id, escala ? await aPng(texto, escala) : texto, "");
     } catch (e) {
       puente.entregarExportacion(id, "", String(e));
