@@ -32,9 +32,13 @@ Kriteria.figuras.comparada = (() => {
     leyenda.dibujar(contenido.append("g").attr("transform", "translate(0,44)"));
 
     const anchoPanel = (K.ANCHO - EJE_Y - SEPARACION * (COLUMNAS - 1)) / COLUMNAS;
+    // Al final de las líneas, «ALTERNATIVA 2» se abrevia a «ALT 2» y «Alternativa 2» a «Alt. 2».
+    const abreviar = (texto) => texto.replace(/^(alternativa)(?=[\s\d])/iu,
+      (palabra) => (palabra === palabra.toUpperCase() ? "ALT" : `${palabra.slice(0, 3)}.`));
+    const finDeLinea = (a) => abreviar(a.codigo);
     // El rótulo del final de cada línea ocupa lo que mida, hasta casi la mitad del panel.
     const maximoRotulo = Math.max(70, Math.floor(anchoPanel * 0.45));
-    const margenRotulo = 10 + d3.max(d.alternativas, (a) => K.anchoTexto(K.recortar(a.codigo, maximoRotulo, 10), 10));
+    const margenRotulo = 10 + d3.max(d.alternativas, (a) => K.anchoTexto(K.recortar(finDeLinea(a), maximoRotulo, 10), 10));
     const x = d3.scaleLinear([0, 1], [0, anchoPanel - margenRotulo]);
     const tope = Math.ceil(d3.max(d.porCriterio, (s) => d3.max(s.series, (r) => d3.max(r.valores))) * 10 - 1e-9) / 10;
     const y = d3.scaleLinear([0, tope], [ALTO_PANEL - P.abajo, P.arriba]);
@@ -75,7 +79,7 @@ Kriteria.figuras.comparada = (() => {
         .attr("class", "guia").attr("d", (f) => `M${x(1) + 1},${f.y}L${x(1) + 6},${f.yEt}`);
       g.append("g").selectAll("text").data(finales).join("text").attr("x", x(1) + 8)
         .attr("y", (f) => f.yEt).attr("dy", "0.35em").style("font-size", "10px")
-        .text((f) => K.recortar(d.alternativas[f.i].codigo, maximoRotulo, 10));
+        .text((f) => K.recortar(finDeLinea(d.alternativas[f.i]), maximoRotulo, 10));
 
       const serie = new Map(s.series.map((r) => [r.id, r.valores]));
       const valorEn = (id, w) => {
